@@ -1,0 +1,60 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Karao TV • จอร้องเพลง</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;font:clamp(16px,2.2vw,36px) system-ui,sans-serif;color:white}main,#video,iframe{position:fixed;inset:0;width:100%;height:100%;border:0}main{display:grid;place-content:center;justify-items:center;text-align:center;background:radial-gradient(ellipse at 25% 25%,#501333,transparent 58%),radial-gradient(ellipse at 90% 90%,#39206b,transparent 56%),#100d1c}h1{font:800 8vw Arial;letter-spacing:-.5vw;margin:1vw 0}b{font:bold 2vw Arial;background:#ff558c;color:#230b19;border-radius:.6vw;letter-spacing:0;padding:.4vw .8vw;vertical-align:super}p{color:#d2c6df;margin:.5em}small{font-size:60%;color:#c4b7d7;margin:1.4em auto}button{padding:.6em 1.6em;background:#ff6098;color:#19091b;font:600 85% system-ui;border:0;border-radius:50px;margin-top:1em}button:focus{outline:3px solid white;outline-offset:5px}svg{height:6vw;stroke:#ff6098;stroke-linecap:round;stroke-width:5;fill:none}#video:empty,[hidden]{display:none!important}
+</style>
+<main id="idle"><svg viewBox="0 0 100 60"><path d="M5 28v4m10-12v20m10-32v44m10-30v16m10-34v52m10-39v26m10-33v40m10-28v16m10-20v24m10-14v4"/></svg><h1>Karao <b>TV</b></h1><strong id="status">กำลังเชื่อมต่อ…</strong><p>เปิด moo-132.github.io/karao/ บนมือถือ แล้วเลือก “คุม TV”</p><button id="full" autofocus>เต็มจอ</button><small>Build 1.1.0</small></main><div id="video"></div>
+<script>
+const url='https://script.google.com/macros/s/AKfycbyiVEao6KrHwyJuNdxsemdz9kJ3SHdV17qmIf-ccN3j7DIiuuhBNsWk1YvqxlDxej0G/exec',idle=document.getElementById('idle'),box=document.getElementById('video'),msg=document.getElementById('status'),full=document.getElementById('full')
+const client=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+let player,cmd,ready=false,statusTV='waiting',lastSeek='',fail=0,token=0,loading=false
+function fullscreen(){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});if(player&&ready&&statusTV==='blocked')player.playVideo()}
+full.onclick=fullscreen
+document.onkeydown=e=>{if(e.key==='Enter'||e.key==='f'){e.preventDefault();fullscreen()}}
+document.onfullscreenchange=()=>full.hidden=!!document.fullscreenElement
+function clearTV(){
+ token++;ready=false;statusTV='waiting';try{if(player)player.destroy()}catch{}player=null;box.textContent='';idle.hidden=false
+}
+function update(){
+ if(!ready||!cmd)return
+ player.setVolume(cmd.volume);if(cmd.volume)player.unMute()
+ player.setPlaybackRate(cmd.speed)
+ if(cmd.seek!==lastSeek){player.seekTo(cmd.position,true);lastSeek=cmd.seek}
+ if(cmd.run)player.playVideo();else player.pauseVideo()
+}
+function create(){
+ if(!cmd||player)return
+ if(!window.YT||!YT.Player){
+ if(!loading){loading=true;const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';window.onYouTubeIframeAPIReady=create;script.onerror=()=>{msg.textContent='เชื่อมต่อ YouTube ไม่ได้ กำลังลองใหม่';loading=false};document.head.append(script)}
+ return
+ }
+ const id=++token
+ let target=document.createElement('div');box.appendChild(target);idle.hidden=true;lastSeek=cmd.seek
+ player=new YT.Player(target,{width:'100%',height:'100%',videoId:cmd.video,playerVars:{origin:location.origin,playsinline:1,controls:0,disablekb:1,rel:0,start:Math.floor(cmd.position)},events:{
+ onReady(){if(id===token){ready=true;update()}},
+ onStateChange(e){if(id!==token)return
+ if(e.data===0)statusTV='ended'
+ if(e.data===1){statusTV='playing';if(!cmd.run)e.target.pauseVideo()}
+ if(e.data===2&&statusTV!=='blocked')statusTV='paused'
+ },
+ onAutoplayBlocked(){if(id===token){statusTV='blocked';try{box.querySelector('iframe').focus()}catch{}}},
+ onError(){if(id!==token)return;clearTV();statusTV='error';msg.textContent='วิดีโอนี้เล่นไม่ได้ กรุณาเลือกเพลงอื่นบนมือถือ'}
+ }})
+}
+function apply(next){
+ if(!next){if(cmd)clearTV();cmd=null;msg.textContent='พร้อมรับเพลงจากมือถือ';return}
+ if(!cmd||cmd.track!==next.track){clearTV();cmd=next;statusTV='loading';msg.textContent='กำลังเปิด YouTube…';create();return}
+ if(next.rev!==cmd.rev){cmd=next;update()}
+ if(!player&&statusTV==='loading')create()
+}
+async function poll(){
+ const abort=new AbortController(),t=setTimeout(()=>abort.abort(),14000)
+ try{
+ const r=await fetch(url,{method:'POST',signal:abort.signal,body:JSON.stringify({op:'display',client,rev:cmd?cmd.rev:'',time:ready?player.getCurrentTime():0,duration:ready?player.getDuration():0,status:statusTV})})
+ const out=await r.json()
+ if(!out.tv)throw Error()
+ fail=0;apply(out.cmd)
+ }catch{if(++fail>=3&&cmd){clearTV();cmd=null}msg.textContent='กำลังเชื่อมต่อใหม่…'}
+ finally{clearTimeout(t);setTimeout(poll,fail?Math.min(fail*1800,15000):cmd?650:1600)}
+}
+poll()
+</script></html>
