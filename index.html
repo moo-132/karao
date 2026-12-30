@@ -6,9 +6,10 @@
 #mirrorBar{padding:12px 16px;gap:8px;border-bottom:1px solid var(--line);flex-wrap:wrap}#mirrorBar button,#tvInfo button{padding:7px 12px;font-size:14px}#halt{margin-left:auto;color:#ff94b6}#tvInfo{flex-wrap:wrap;padding:12px 17px 0}#syncLabel{min-width:115px;color:#88e1c1}#mirrorBar .active{border-color:#ff609866}#transport.compact #now{margin-bottom:12px;font-weight:650}#transport.compact{padding-top:10px}
 @media(max-width:790px){#mirrorBar{gap:6px;padding:10px}#mirrorBar button,#tvInfo button{padding:7px 9px;font-size:13px}#screen{font-size:13px}header{flex-wrap:wrap}#tvInfo{padding:10px 12px 0}.compact #volumeBox{flex-wrap:wrap}.compact #volumeBox input{display:block!important;width:48px}.compact .controls{grid-template-columns:minmax(54px,1fr) auto 1fr}}
 #premium{background:#1b1925;border:1px solid #41384c;border-radius:20px;padding:24px;color:#fff;width:min(446px,92vw);text-align:left;font:15px/1.55 system-ui,sans-serif}#premium::backdrop{background:#05040bd9}#premium h2{font-size:21px;margin:0}#premium p{margin:12px 0;color:#d2cedc}#premium a{color:#ff98b7;text-decoration:none;display:block;padding:8px 0}#premium a.loginYT{color:#fff;background:#c21b39;text-align:center;padding:11px 14px;border-radius:11px;font-weight:700}#premium a:hover{text-decoration:underline}#premium small{font:13px/1.55 system-ui;display:block;margin:12px 0;color:#bbb5c9}#premium button{margin:12px 0 0;font:600 15px system-ui;cursor:pointer;padding:10px 14px;border-radius:12px}#premium button:focus-visible,#premium a:focus-visible{outline:3px solid #ff91b8;outline-offset:3px}#premium [hidden]{display:none!important}.ytBadge{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#fff;background:#2a1c2a;border:1px solid #643048}.ytBadge:before{content:"";display:inline-block;background:linear-gradient(to right,#ff3154,#ff3154);width:16px;height:12px;border-radius:4px}.accountLinks{margin:12px 0}#mirrorBar #premiumOpen{margin-left:auto}#mirrorBar #halt{margin-left:0}@media(max-width:540px){#mirrorBar{gap:5px;padding:9px 7px}#mirrorBar button{font-size:12px;padding:8px 7px}#mirrorBar #premiumOpen:before{display:none}#mirrorBar #premiumOpen{color:#ff92ae}}@media(max-width:355px){#mirrorBar #premiumOpen{margin-left:0}}
+#brakes{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);background:#191924}#brakes button{flex:1;font-size:14px;padding:9px 6px;min-height:44px}#pauseBig{background:#493423;color:#ffd998;border-color:#774e21}#stopBig{background:#46202f;color:#ff96ae;border-color:#76364b}#resumeBig{color:#a7eed7}#brakes button:hover{filter:brightness(1.35)}@media(max-width:560px){#brakes{gap:5px;padding:7px}#brakes button{font-size:12px;padding:7px 2px}}
 </style>
-<header><div class="brand row"><i data-i="mic"></i>Karao</div><small>Build 1.4.1</small><div class="grow"></div><small id="status">บันทึกในเครื่อง</small><button id="screen" title="เปิดหน้าจอใหญ่"><span data-i="screen"></span>จอใหญ่ ↗</button><button id="queueJump" class="plain" data-i="list" title="คิวเพลง"></button><button id="user"><span id="avatar"></span><span id="name"></span>⌄</button><button id="settings" class="plain" data-i="settings" title="ตั้งค่า"></button></header>
-<main><section><article><div id="mirrorBar" class="row"><button id="here">เล่นที่เครื่องนี้</button><button id="tvMode">ซิงก์จอใหญ่</button><button class="ytBadge" id="premiumOpen" title="บัญชี YouTube Premium">Premium</button><button id="halt">■ หยุด</button></div><div id="tvInfo" class="row" hidden><small id="syncLabel" class="grow" role="status">กำลังเชื่อมต่อ…</small><button id="roomSetup">ตั้งค่าข้ามเครื่อง</button><button id="linkCopy">คัดลอกลิงก์</button></div><div id="stage"><div id="art"><div id="wave"></div><div class="disc" data-i="mic"></div><b id="headline">พร้อมร้องเพลงแล้วหรือยัง?</b><small id="hint">ค้นหาเพลงหรือวางลิงก์ YouTube ด้านล่าง</small></div><div id="mount" hidden></div></div>
+<header><div class="brand row"><i data-i="mic"></i>Karao</div><small>Build 1.5.0</small><div class="grow"></div><small id="status">บันทึกในเครื่อง</small><button id="screen" title="เปิดหน้าจอใหญ่"><span data-i="screen"></span>จอใหญ่ ↗</button><button id="queueJump" class="plain" data-i="list" title="คิวเพลง"></button><button id="user"><span id="avatar"></span><span id="name"></span>⌄</button><button id="settings" class="plain" data-i="settings" title="ตั้งค่า"></button></header>
+<main><section><article><div id="mirrorBar" class="row"><button id="here">เล่นที่เครื่องนี้</button><button id="tvMode">ซิงก์จอใหญ่</button><button class="ytBadge" id="premiumOpen" title="บัญชี YouTube Premium">Premium</button><button id="halt">■ หยุด</button></div><div id="brakes" aria-label="คำสั่งจอใหญ่"><button id="pauseBig">Ⅱ พักจอใหญ่</button><button id="resumeBig">▶ เล่นต่อ</button><button id="stopBig">■ หยุดจอใหญ่</button></div><div id="tvInfo" class="row" hidden><small id="syncLabel" class="grow" role="status">กำลังเชื่อมต่อ…</small><button id="roomSetup">ตั้งค่าข้ามเครื่อง</button><button id="linkCopy">คัดลอกลิงก์</button></div><div id="stage"><div id="art"><div id="wave"></div><div class="disc" data-i="mic"></div><b id="headline">พร้อมร้องเพลงแล้วหรือยัง?</b><small id="hint">ค้นหาเพลงหรือวางลิงก์ YouTube ด้านล่าง</small></div><div id="mount" hidden></div></div>
 <div id="transport"><div id="now" hidden></div><div class="row progress"><span id="pos">0:00</span><input id="seek" class="grow" type="range" value="0" max="0" aria-label="ตำแหน่งเพลง"><span id="duration">0:00</span></div>
 <div class="controls"><div class="row" id="volumeBox"><button id="mute" title="เปิดหรือปิดเสียง" class="plain" data-i="volume"></button><input id="vol" type="range" value="80" aria-label="ระดับเสียง"></div><div class="row"><button class="plain" id="repeat" title="เล่นซ้ำเพลงนี้" data-i="repeat"></button><button class="plain" id="prev" title="ก่อนหน้า" data-i="prev"></button><button class="primary" id="play" title="เล่นหรือหยุดชั่วคราว" data-i="play"></button><button class="plain" id="next" title="ถัดไป" data-i="next"></button><button class="plain" title="เพลงโปรด" id="heart" data-i="heart"></button></div><div class="row right"><select id="speed" aria-label="ความเร็ว"><option>0.75×</option><option selected>1×</option><option>1.25×</option><option>1.5×</option></select><button class="plain" id="full" title="เต็มจอ" data-i="full"></button></div></div></div></article>
 <nav><button class="plain active" id="find"><span data-i="search"></span>ค้นหาเพลง</button><button class="plain" id="fav">เพลงโปรด</button><button class="plain" id="recent">ประวัติ</button></nav>
@@ -17,7 +18,7 @@
 <dialog id="premium" aria-labelledby="premiumTitle"><div class="row"><h2 id="premiumTitle" class="grow">YouTube Premium</h2><button class="plain" aria-label="ปิดหน้าบัญชี" data-close>✕</button></div>
 <div id="onDevice"><p>ลงชื่อเข้าใช้บัญชี Premium ในเบราว์เซอร์นี้ แล้วกลับมาโหลดเครื่องเล่นใหม่เพื่อใช้สิทธิ์กับวิดีโอ</p><div class="accountLinks"><a href="https://www.youtube.com/paid_memberships" target="_blank" rel="noopener noreferrer" class="loginYT">ลงชื่อเข้าใช้ / ตรวจสมาชิก YouTube ↗</a></div></div>
 <div id="onScreen"><p>ตอนนี้เล่นวิดีโอบนจอใหญ่ เปิด <b>moo-132.github.io/karao/tv/#premium</b> ในเบราว์เซอร์บนจอใหญ่ แล้วลงชื่อเข้าใช้ YouTube ที่จอนั้น</p><p>มือถือใช้จัดคิวและส่งคำสั่งเท่านั้น บัญชีบนมือถือจะไม่ส่งต่อไปที่จอใหญ่</p><button id="premiumCopy">คัดลอกลิงก์ Premium สำหรับจอใหญ่</button></div><small>ใช้ YouTube Premium ที่ยังไม่หมดอายุ หากลิงก์เปิดในแอป ให้เปิด youtube.com ในเบราว์เซอร์เดียวกับ Karao และตรวจว่าไม่ได้บล็อกคุกกี้ YouTube</small><small>บัญชีนี้ใช้กับเครื่องเล่น YouTube เท่านั้น โปรไฟล์และคิว Karao ยังใช้บัญชีเดิม</small><a href="https://support.google.com/youtube/answer/7437519?hl=th" target="_blank" rel="noopener noreferrer">ยังเห็นโฆษณาอยู่? ดูวิธีแก้จาก YouTube ↗</a><button id="reloadPlayer" class="primary">โหลดเครื่องเล่นใหม่</button></dialog><dialog id="profile"><div class="row"><h2 class="grow">โปรไฟล์ของฉัน</h2><button class="plain" data-close>✕</button></div><button id="profileYT" class="ytBadge">บัญชี YouTube Premium</button><p id="syncText"></p><label>เลือกผู้ใช้ในเครื่อง<select id="profiles"></select></label><button id="switchUser">เปิดคิวเดิม</button><hr><label>ชื่อผู้ใช้ใหม่<input id="newName" maxlength="30" placeholder="ชื่อที่แสดง"></label><button class="primary" id="create">สร้างโปรไฟล์</button><p>เปิดคิวจากเครื่องอื่นด้วยรหัสส่วนตัว เก็บรหัสไว้เป็นความลับ</p><button id="copy">คัดลอกรหัสของฉัน</button><input id="restoreKey" type="password" placeholder="วางรหัสจากเครื่องเดิม"><button id="restore">ดึงจาก Google Sheets</button><p id="message"></p></dialog>
-<dialog id="config"><div class="row"><h2 class="grow">ตั้งค่า Karao</h2><button class="plain" data-close>✕</button></div><p>Build 1.4.1 • Space เล่น/พัก · N ถัดไป · P ก่อนหน้า · S หยุด · M ปิดเสียง · R เล่นซ้ำ · ← → เลื่อน 5 วินาที</p><label>รหัสห้องจากชีต Settings ช่อง B2<input id="room" type="password"></label><details><summary>เซิร์ฟเวอร์ Google Apps Script</summary><input id="url" aria-label="URL เซิร์ฟเวอร์" placeholder="https://script.google.com/macros/s/…/exec"><small>ใช้เฉพาะเซิร์ฟเวอร์ของคุณ รหัสและคิวจะถูกส่งไปยัง URL นี้ อุปกรณ์นี้จะจำค่าที่ตั้งไว้</small></details><p>เลือก “ซิงก์จอใหญ่” เพื่อเล่นเฉพาะจอใหญ่ ผู้ที่เปิดลิงก์นี้จะเห็นเพลงที่กำลังเล่น หากเปิดคนละเครื่อง ให้ใส่รหัสห้องที่หน้าหลัก</p><button class="primary" id="apply">บันทึกการตั้งค่า</button><button id="disconnect" class="plain">ยกเลิกการเชื่อมต่อในเครื่องนี้</button></dialog>
+<dialog id="config"><div class="row"><h2 class="grow">ตั้งค่า Karao</h2><button class="plain" data-close>✕</button></div><p>Build 1.5.0 • Space เล่น/พัก · N ถัดไป · P ก่อนหน้า · S หยุด · M ปิดเสียง · R เล่นซ้ำ · ← → เลื่อน 5 วินาที</p><label>รหัสห้องจากชีต Settings ช่อง B2<input id="room" type="password"></label><details><summary>เซิร์ฟเวอร์ Google Apps Script</summary><input id="url" aria-label="URL เซิร์ฟเวอร์" placeholder="https://script.google.com/macros/s/…/exec"><small>ใช้เฉพาะเซิร์ฟเวอร์ของคุณ รหัสและคิวจะถูกส่งไปยัง URL นี้ อุปกรณ์นี้จะจำค่าที่ตั้งไว้</small></details><p>เลือก “ซิงก์จอใหญ่” เพื่อเล่นเฉพาะจอใหญ่ ผู้ที่เปิดลิงก์นี้จะเห็นเพลงที่กำลังเล่น หากเปิดคนละเครื่อง ให้ใส่รหัสห้องที่หน้าหลัก</p><button class="primary" id="apply">บันทึกการตั้งค่า</button><button id="disconnect" class="plain">ยกเลิกการเชื่อมต่อในเครื่องนี้</button></dialog>
 <div hidden id="toast" role="status"></div><script>'use strict'
 const $=id=>document.getElementById(id), icons={
 mic:'M8 6a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0Z M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6',
@@ -250,13 +251,16 @@ document.onkeydown=e=>{if(document.querySelector('dialog[open]')||/INPUT|SELECT|
  if(e.code==='KeyP')$('prev').click()
  if(e.code==='KeyM')$('mute').click()
  if(e.code==='KeyR')$('repeat').click()
- if(e.code==='KeyS')$('halt').click()
+ if(e.code==='KeyS')$(remote?'stopBig':'halt').click()
  if(ready&&['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();s.time=Math.max(0,Math.min(player.getDuration(),s.time+(e.code==='ArrowLeft'?-5:5)));player.seekTo(s.time,true);save()}}
 const bus=typeof BroadcastChannel==='function'?new BroadcastChannel('karao:single-player:3'):null
 const cloud=()=>!!(cfg.url&&cfg.room)
+let polling=false,monitorID=0,braking=false,quickBusy=false
 let remote=false, session=0, pending=[], sending=false, timerTV, command=null, dragging=false,lastSaved=0,remoteEnded=false
 let directCmd=null,directFeedback=null,directSeen=0,modeBusy=false
 function renderMode(){
+ $('halt').hidden=remote
+ $('halt').textContent='■ หยุดที่นี่'
  $('here').classList.toggle('active',!remote)
  $('tvMode').classList.toggle('active',remote)
  $('here').setAttribute('aria-pressed',String(!remote))
@@ -273,11 +277,15 @@ function renderMode(){
 }
 $('roomSetup').onclick=()=>$('settings').click()
 function setMode(value){
- stop();session++;clearTimeout(timerTV);pending=[];dragging=false;command=null;remoteEnded=false
+ stop();session++;monitorID++;polling=false;braking=false;clearTimeout(timerTV);pending=[];dragging=false;command=null;remoteEnded=false
  remote=value;write('tvMode',remote);draw()
 }
 function sendTV(action,data={}){
  if(!remote||modeBusy)return
+ if(action==='pause'||action==='stop'){
+ braking=true
+ pending=action==='stop'?[]:pending.filter(p=>p.action==='start').slice(-1)
+ }else if(action==='start'||action==='play')braking=false
  const a={action,...data}
  if(['sound','seek'].includes(action)&&pending[pending.length-1]?.action===action)pending.pop()
  pending.push(a)
@@ -297,15 +305,17 @@ function direct(action){
  if(a==='seek')Object.assign(directCmd,{position:action.position,seek:uid()})
  if(a==='pause'||a==='play')directCmd.run=a==='play'
  directCmd.rev=uid()
+ if(['start','play','pause'].includes(a)){directCmd.transport=directCmd.rev;directCmd.transportAt=Date.now();directCmd.intent=a}
  }
  bus?.postMessage({cmd:directCmd})
  }
  return {tv:1,cmd:directCmd,feedback:Date.now()-directSeen<6000?directFeedback:null}
 }
 if(bus)bus.onmessage=({data})=>{
- if(!remote||cloud()||!data?.screen)return
+ if(!data?.screen||cloud())return
+ if(!directCmd&&data.direct)directCmd=data.direct
  directSeen=Date.now();directFeedback=data.screen
- if(directCmd&&data.screen.rev!==directCmd.rev)bus.postMessage({cmd:directCmd})
+ if(remote&&directCmd&&data.screen.rev!==directCmd.rev&&data.screen.status!=='waiting')bus.postMessage({cmd:directCmd})
 }
 function acceptTV(out){
  if(!out.tv)throw Error('บริการจอใหญ่ยังไม่พร้อม')
@@ -329,12 +339,12 @@ function acceptTV(out){
  }
  }
  }
- const labels={loading:'กำลังโหลด',playing:'กำลังเล่น',paused:'พักอยู่',blocked:'กดเล่นบนจอใหญ่ครั้งแรก',ended:'จบเพลงแล้ว',error:'เล่นไม่ได้ ลองเลือกเพลงอื่น',waiting:'พร้อม'}
+ const labels={loading:'กำลังโหลด',playing:'กำลังเล่น',paused:'พักอยู่',blocked:'กดเล่นบนจอใหญ่ครั้งแรก',ended:'จบเพลงแล้ว',error:'เล่นไม่ได้ ลองเลือกเพลงอื่น',waiting:'รอกดเล่นต่อที่หน้าแรก'}
  $('syncLabel').textContent=(!cloud()?'เครื่องเดียวกัน · ':'')+(!f?'รอเปิดหน้าจอใหญ่':!c?'จอใหญ่พร้อมแล้ว':fresh?labels[f.status]||'เชื่อมต่อแล้ว':'รอจอใหญ่รับคำสั่ง')
  remoteEnded=!!(fresh&&f.status==='ended')
- setPlay(!!(c?.run&&!remoteEnded&&!(fresh&&['error','blocked','paused'].includes(f.status))))
+ setPlay(!!(c?.run&&!remoteEnded&&!(fresh&&['error','blocked','paused','waiting'].includes(f.status))))
  renderMode()
- if(!modeBusy&&remoteEnded&&c.run&&current()?.id===c.video&&!pending.length&&read('startedTrack','')===c.track){
+ if(!braking&&!modeBusy&&remoteEnded&&c.run&&current()?.id===c.video&&!pending.length&&read('startedTrack','')===c.track){
  write('startedTrack','')
  if(repeat)start(s.index)
  else if(s.q[s.index+1])start(s.index+1)
@@ -344,10 +354,22 @@ function acceptTV(out){
 async function tickTV(){
  clearTimeout(timerTV)
  if(!remote||sending||modeBusy)return
+ if(!pending.length){
+ if(polling)return
+ const scan=++monitorID,initial=session
+ polling=true
+ try{
+ const out=cloud()?await api('monitor'):direct()
+ if(scan===monitorID&&session===initial&&remote&&!modeBusy&&!sending&&!pending.length)acceptTV(out)
+ }catch{if(scan===monitorID)$('syncLabel').textContent='เชื่อมต่อไม่ได้ · ตรวจรหัสห้อง'}
+ finally{if(scan===monitorID){polling=false;if(remote&&!sending)timerTV=setTimeout(tickTV,pending.length?0:cloud()?1300:550)}}
+ return
+ }
+ monitorID++;polling=false
  const generation=session,a=pending.shift()
  sending=true
  try{
- const out=cloud()?await api(a?'control':'monitor',a||{}):direct(a)
+ const out=cloud()?await api('control',a):direct(a)
  if(!remote||generation!==session||modeBusy)return
  if(a?.action==='start'&&out.cmd)write('startedTrack',out.cmd.track)
  if(a?.action==='stop')write('startedTrack','')
@@ -359,25 +381,24 @@ async function tickTV(){
  }
  }finally{
  sending=false
- if(remote)timerTV=setTimeout(tickTV,pending.length?0:cloud()?1300:550)
+ if(remote){if(pending.length)tickTV();else timerTV=setTimeout(tickTV,cloud()?1300:550)}
  }
 }
 function startRemote(t,time,run){
  sendTV('start',{video:t.id,position:time,run,volume,speed:parseFloat($('speed').value)})
 }
 function toggleTV(){
+ if(!command&&sending&&!playing)return sendTV('play')
  if(remoteEnded||(!command&&!playing&&!pending.length))return s.q.length?start(Math.max(s.index,0),remoteEnded?0:s.time):$('add').click()
  sendTV(playing?'pause':'play')
 }
 function soundTV(){if(remote&&(command||playing))sendTV('sound',{volume,speed:parseFloat($('speed').value)})}
 $('tvMode').onclick=()=>{
- if(remote||modeBusy)return
- const resume=playing&&current()
+ if(remote||modeBusy||quickBusy)return
  if(ready&&current()){s.time=player.getCurrentTime()||0;save()}
  setMode(true)
  $('syncLabel').textContent='กำลังตรวจจอใหญ่…'
- if(resume)startRemote(current(),s.time,true)
- else tickTV()
+ tickTV()
 }
 $('here').onclick=async()=>{
  if(!remote||modeBusy)return
@@ -393,8 +414,31 @@ $('here').onclick=async()=>{
  }
  }catch{toast('ติดต่อจอใหญ่ไม่ได้ กรุณาตรวจเสียงที่จอใหญ่')}
  finally{modeBusy=false;setMode(false)}
- if(resume)start(s.index,s.time)
+ if(resume)toast('กดเล่นเพื่อเล่นต่อที่เครื่องนี้')
 }
+async function explicitTV(action){
+ if(modeBusy)return toast('กำลังสลับโหมด')
+ if(remote){
+ if(action==='stop'){s.time=0;save()}
+ sendTV(action)
+ return
+ }
+ if(!cloud()&&!directCmd){
+ toast('หากใช้คนละเครื่อง ให้ตั้งรหัสห้องที่หน้าแรก')
+ return
+ }
+ if(quickBusy)return toast('กำลังส่งคำสั่งจอใหญ่')
+ quickBusy=true
+ try{
+ if(cloud())await api('control',{action})
+ else direct({action})
+ toast(({pause:'ส่งคำสั่งพักจอใหญ่แล้ว',play:'ส่งคำสั่งเล่นต่อแล้ว',stop:'ส่งคำสั่งหยุดจอใหญ่แล้ว'})[action])
+ }catch(e){toast(e.message||'ส่งคำสั่งไม่สำเร็จ')}
+ finally{quickBusy=false}
+}
+$('pauseBig').onclick=()=>explicitTV('pause')
+$('resumeBig').onclick=()=>explicitTV('play')
+$('stopBig').onclick=()=>explicitTV('stop')
 $('halt').onclick=()=>{if(remote)sendTV('stop');else stop();s.time=0;changed()}
 $('screen').onclick=()=>window.open('tv/','_blank','noopener')
 $('linkCopy').onclick=async()=>{
