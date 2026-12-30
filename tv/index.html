@@ -1,25 +1,44 @@
-<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Karao TV • จอร้องเพลง</title>
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Karao • จอร้องเพลง</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#000;font:clamp(16px,2.2vw,36px) system-ui,sans-serif;color:white}main,#video,iframe{position:fixed;inset:0;width:100%;height:100%;border:0}main{display:grid;place-content:center;justify-items:center;text-align:center;background:radial-gradient(ellipse at 25% 25%,#501333,transparent 58%),radial-gradient(ellipse at 90% 90%,#39206b,transparent 56%),#100d1c}h1{font:800 8vw Arial;letter-spacing:-.5vw;margin:1vw 0}b{font:bold 2vw Arial;background:#ff558c;color:#230b19;border-radius:.6vw;letter-spacing:0;padding:.4vw .8vw;vertical-align:super}p{color:#d2c6df;margin:.5em}small{font-size:60%;color:#c4b7d7;margin:1.4em auto}button{padding:.6em 1.6em;background:#ff6098;color:#19091b;font:600 85% system-ui;border:0;border-radius:50px;margin-top:1em}button:focus{outline:3px solid white;outline-offset:5px}svg{height:6vw;stroke:#ff6098;stroke-linecap:round;stroke-width:5;fill:none}#video:empty,[hidden]{display:none!important}
 </style>
-<main id="idle"><svg viewBox="0 0 100 60"><path d="M5 28v4m10-12v20m10-32v44m10-30v16m10-34v52m10-39v26m10-33v40m10-28v16m10-20v24m10-14v4"/></svg><h1>Karao <b>TV</b></h1><strong id="status">กำลังเชื่อมต่อ…</strong><p>เปิด moo-132.github.io/karao/ บนมือถือ แล้วเลือก “คุม TV”</p><button id="full" autofocus>เต็มจอ</button><small>Build 1.1.0</small></main><div id="video"></div>
+<body tabindex="-1"><main id="idle"><svg viewBox="0 0 100 60"><path d="M5 28v4m10-12v20m10-32v44m10-30v16m10-34v52m10-39v26m10-33v40m10-28v16m10-20v24m10-14v4"/></svg><h1>Karao <b>จอใหญ่</b></h1><strong id="status">กำลังเชื่อมต่อ…</strong><p>เลือกเพลงที่หน้าหลัก จอนี้จะเล่นตามอัตโนมัติ</p><button id="full" autofocus>เปิดเต็มจอ</button><small>Build 1.2.0</small></main><div id="video"></div>
 <script>
 const url='https://script.google.com/macros/s/AKfycbyiVEao6KrHwyJuNdxsemdz9kJ3SHdV17qmIf-ccN3j7DIiuuhBNsWk1YvqxlDxej0G/exec',idle=document.getElementById('idle'),box=document.getElementById('video'),msg=document.getElementById('status'),full=document.getElementById('full')
 const client=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
-let player,cmd,ready=false,statusTV='waiting',lastSeek='',fail=0,token=0,loading=false
-function fullscreen(){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});if(player&&ready&&statusTV==='blocked')player.playVideo()}
+const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('karao:mirror:v2'):null
+let localUntil=0,lastCorrection=0,blocked=false,fail=0,token=0,loading=false,player,cmd,ready=false,statusTV='waiting'
+const sequence=new Map()
+function fullscreen(){
+ const root=document.documentElement,request=root.requestFullscreen||root.webkitRequestFullscreen
+ if(request&&!document.fullscreenElement&&!document.webkitFullscreenElement)Promise.resolve(request.call(root)).catch(()=>{})
+ if(ready&&cmd?.run){blocked=false;update(true)}
+}
 full.onclick=fullscreen
-document.onkeydown=e=>{if(e.key==='Enter'||e.key==='f'){e.preventDefault();fullscreen()}}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='f'||e.keyCode===23){e.preventDefault();fullscreen()}})
 document.onfullscreenchange=()=>full.hidden=!!document.fullscreenElement
 function clearTV(){
- token++;ready=false;statusTV='waiting';try{if(player)player.destroy()}catch{}player=null;box.textContent='';idle.hidden=false
+ token++;ready=false;blocked=false;statusTV='waiting';try{player?.destroy()}catch{}player=null;box.textContent='';idle.hidden=false;lastCorrection=0
 }
-function update(){
+function target(){
+ let t=cmd.position+(cmd.run?Math.max(0,Date.now()-cmd.at)*cmd.speed/1000:0)
+ const d=ready?player.getDuration():0
+ return d?Math.max(0,Math.min(t,d-.1)):Math.max(0,t)
+}
+function correct(force=false){
+ if(!ready||!cmd||blocked||statusTV==='ended')return
+ const t=target(),diff=Math.abs(t-player.getCurrentTime())
+ if(diff>(cmd.run ? 0.85 : 0.22)&&(force||Date.now()-lastCorrection>4000)){
+ lastCorrection=Date.now();player.seekTo(t,true)
+ }
+}
+function update(force=false){
  if(!ready||!cmd)return
- player.setVolume(cmd.volume);if(cmd.volume)player.unMute()
- player.setPlaybackRate(cmd.speed)
- if(cmd.seek!==lastSeek){player.seekTo(cmd.position,true);lastSeek=cmd.seek}
- if(cmd.run)player.playVideo();else player.pauseVideo()
+ player.setVolume(cmd.volume);if(cmd.volume&&player.isMuted?.())player.unMute()
+ if(player.getPlaybackRate()!==cmd.speed)player.setPlaybackRate(cmd.speed)
+ if(!cmd.run)player.pauseVideo()
+ correct(force)
+ if(cmd.run&&!blocked&&player.getPlayerState()!==1)player.playVideo()
 }
 function create(){
  if(!cmd||player)return
@@ -28,33 +47,54 @@ function create(){
  return
  }
  const id=++token
- let target=document.createElement('div');box.appendChild(target);idle.hidden=true;lastSeek=cmd.seek
- player=new YT.Player(target,{width:'100%',height:'100%',videoId:cmd.video,playerVars:{origin:location.origin,playsinline:1,controls:0,disablekb:1,rel:0,start:Math.floor(cmd.position)},events:{
- onReady(){if(id===token){ready=true;update()}},
+ const el=document.createElement('div');box.appendChild(el);idle.hidden=true
+ player=new YT.Player(el,{width:'100%',height:'100%',videoId:cmd.video,playerVars:{origin:location.origin,playsinline:1,controls:0,disablekb:1,rel:0,start:Math.floor(target())},events:{
+ onReady(){if(id===token){ready=true;update(true)}},
  onStateChange(e){if(id!==token)return
  if(e.data===0)statusTV='ended'
- if(e.data===1){statusTV='playing';if(!cmd.run)e.target.pauseVideo()}
- if(e.data===2&&statusTV!=='blocked')statusTV='paused'
+ if(e.data===1){statusTV='playing';blocked=false;if(!cmd.run)e.target.pauseVideo();else correct()}
+ if(e.data===2&&!blocked)statusTV='paused'
  },
- onAutoplayBlocked(){if(id===token){statusTV='blocked';try{box.querySelector('iframe').focus()}catch{}}},
- onError(){if(id!==token)return;clearTV();statusTV='error';msg.textContent='วิดีโอนี้เล่นไม่ได้ กรุณาเลือกเพลงอื่นบนมือถือ'}
+ onAutoplayBlocked(){if(id===token){blocked=true;statusTV='blocked';window.focus();document.body.focus()}},
+ onError(){if(id!==token)return;clearTV();statusTV='error';msg.textContent='จอนี้เล่นวิดีโอไม่ได้ ลองเปลี่ยนเพลงที่หน้าหลัก'}
  }})
 }
-function apply(next){
- if(!next){if(cmd)clearTV();cmd=null;msg.textContent='พร้อมรับเพลงจากมือถือ';return}
+function apply(next,local=false,offset=0){
+ const now=Date.now()
+ if(!local&&now<localUntil)return
+ if(!local&&next&&!next.source&&next.rev===cmd?.rev)return
+ if(next?.source){
+ if((sequence.get(next.source)||0)>=next.seq)return
+ sequence.set(next.source,next.seq)
+ if(local)localUntil=now+12500
+ if(next.stop){if(cmd?.source!==next.source)return;next=null}
+ else{next={...next,at:next.at+offset};if(!/^[\w-]{11}$/.test(next.video))return}
+ }else if(next)next={...next,at:now}
+ if(!next){if(cmd)clearTV();cmd=null;msg.textContent='พร้อมเล่นตามหน้าหลัก';return}
  if(!cmd||cmd.track!==next.track){clearTV();cmd=next;statusTV='loading';msg.textContent='กำลังเปิด YouTube…';create();return}
- if(next.rev!==cmd.rev){cmd=next;update()}
+ if(next.rev!==cmd.rev){
+ const force=next.run!==cmd.run||Math.abs(target()-next.position-(next.run?(now-next.at)*next.speed/1000:0))>.5
+ if(!cmd.run&&next.run)blocked=false
+ cmd=next;update(force)
+ }
  if(!player&&statusTV==='loading')create()
 }
+if(channel){
+ channel.onmessage=e=>{if(e.data?.action==='mirror')apply(e.data,true)}
+ const hello=()=>channel.postMessage({hello:true})
+ hello();setInterval(hello,3000)
+}
+setInterval(()=>{if(ready&&cmd?.run&&statusTV==='playing')correct()},1800)
 async function poll(){
- const abort=new AbortController(),t=setTimeout(()=>abort.abort(),14000)
+ const abort=new AbortController(),t=setTimeout(()=>abort.abort(),14000),start=Date.now()
  try{
  const r=await fetch(url,{method:'POST',signal:abort.signal,body:JSON.stringify({op:'display',client,rev:cmd?cmd.rev:'',time:ready?player.getCurrentTime():0,duration:ready?player.getDuration():0,status:statusTV})})
  const out=await r.json()
  if(!out.tv)throw Error()
- fail=0;apply(out.cmd)
- }catch{if(++fail>=3&&cmd){clearTV();cmd=null}msg.textContent='กำลังเชื่อมต่อใหม่…'}
- finally{clearTimeout(t);setTimeout(poll,fail?Math.min(fail*1800,15000):cmd?650:1600)}
+ const skew=(Date.now()+start)/2-out.now
+ fail=0;apply(out.cmd,false,Math.abs(skew)>3000?skew:0)
+ }catch{if(Date.now()>localUntil){if(++fail>=4&&cmd){clearTV();cmd=null}msg.textContent='กำลังเชื่อมต่อใหม่…'}}
+ finally{clearTimeout(t);setTimeout(poll,fail?Math.min(fail*1800,15000):Date.now()<localUntil?6000:cmd?400:1100)}
 }
 poll()
-</script></html>
+</script></body></html>
