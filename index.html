@@ -4,7 +4,7 @@
 @media(max-width:950px){main{width:95%;grid-template-columns:minmax(0,1fr) 315px;gap:12px}#vol{width:54px}.controls .row{gap:2px}#transport{padding:12px}.controls button{padding:5px}header{padding:12px 2%}}
 @media(max-width:790px){main{display:block;width:94%;margin:15px auto}aside{margin-top:20px;position:static;min-height:310px}#empty{min-height:235px}header{gap:4px}.brand{font-size:22px}.brand i{padding:5px}header small,#status,#volumeBox input,#user span:nth-child(2){display:none}#queueJump{display:flex}#screen,#user{padding:6px;font-size:13px}#screen svg{width:16px}#play{width:43px;height:43px}#stage{aspect-ratio:16/9;min-height:200px}.track img{width:56px}nav{margin-top:12px}nav button{font-size:14px}#results .track{flex-wrap:wrap;padding:9px 0}#results .track .grow{min-width:55%}.controls svg{width:17px}#speed{font-size:11px;padding:3px}#genres{padding-bottom:8px}}
 </style>
-<header><div class="brand row"><i data-i="mic"></i>Karao</div><small>Build 1.0.0</small><div class="grow"></div><small id="status">บันทึกในเครื่อง</small><button id="screen"><span data-i="screen"></span>เปิดจอที่ 2</button><button id="queueJump" class="plain" data-i="list" title="คิวเพลง"></button><button id="user"><span id="avatar"></span><span id="name"></span>⌄</button><button id="settings" class="plain" data-i="settings" title="ตั้งค่า"></button></header>
+<header><div class="brand row"><i data-i="mic"></i>Karao</div><small>Build 1.0.1</small><div class="grow"></div><small id="status">บันทึกในเครื่อง</small><button id="screen"><span data-i="screen"></span>เปิดจอที่ 2</button><button id="queueJump" class="plain" data-i="list" title="คิวเพลง"></button><button id="user"><span id="avatar"></span><span id="name"></span>⌄</button><button id="settings" class="plain" data-i="settings" title="ตั้งค่า"></button></header>
 <main><section><article><div id="stage"><div id="art"><div id="wave"></div><div class="disc" data-i="mic"></div><b id="headline">พร้อมร้องเพลงแล้วหรือยัง?</b><small id="hint">ค้นหาเพลงหรือวางลิงก์ YouTube ด้านล่าง</small></div><div id="mount" hidden></div></div>
 <div id="transport"><div id="now" hidden></div><div class="row progress"><span id="pos">0:00</span><input id="seek" class="grow" type="range" value="0" max="0" aria-label="ตำแหน่งเพลง"><span id="duration">0:00</span></div>
 <div class="controls"><div class="row" id="volumeBox"><button id="mute" title="เปิดหรือปิดเสียง" class="plain" data-i="volume"></button><input id="vol" type="range" value="80" aria-label="ระดับเสียง"></div><div class="row"><button class="plain" id="repeat" title="เล่นซ้ำเพลงนี้" data-i="repeat"></button><button class="plain" id="prev" title="ก่อนหน้า" data-i="prev"></button><button class="primary" id="play" title="เล่นหรือหยุดชั่วคราว" data-i="play"></button><button class="plain" id="next" title="ถัดไป" data-i="next"></button><button class="plain" title="เพลงโปรด" id="heart" data-i="heart"></button></div><div class="row right"><select id="speed" aria-label="ความเร็ว"><option>0.75×</option><option selected>1×</option><option>1.25×</option><option>1.5×</option></select><button class="plain" id="full" title="เต็มจอ" data-i="full"></button></div></div></div></article>
@@ -12,7 +12,7 @@
 <div id="searchBox"><form id="search"><span data-i="search"></span><input class="grow" id="term" type="search" maxlength="160" placeholder="ชื่อเพลง ศิลปิน หรือวางลิงก์ YouTube" aria-label="ค้นหาเพลง"><button class="primary">ค้นหา</button></form><div id="genres"></div></div><div id="results" aria-live="polite"></div></section>
 <aside><div class="row"><span data-i="list"></span><h2>คิวเพลง</h2><span id="count">0</span><div class="grow"></div><button class="plain" id="shuffle" data-i="shuffle" title="สุ่มเพลงที่รอเล่น"></button></div><div id="queue"></div><footer class="row"><button class="grow" id="add"><span data-i="plus"></span>เพิ่มเพลง</button><button class="plain mut" id="clear"><span data-i="trash"></span>ล้างคิว</button></footer></aside></main>
 <dialog id="profile"><div class="row"><h2 class="grow">โปรไฟล์ของฉัน</h2><button class="plain" data-close>✕</button></div><p id="syncText"></p><label>เลือกผู้ใช้ในเครื่อง<select id="profiles"></select></label><button id="switchUser">เปิดคิวเดิม</button><hr><label>ชื่อผู้ใช้ใหม่<input id="newName" maxlength="30" placeholder="ชื่อที่แสดง"></label><button class="primary" id="create">สร้างโปรไฟล์</button><p>เปิดคิวจากเครื่องอื่นด้วยรหัสส่วนตัว เก็บรหัสไว้เป็นความลับ</p><button id="copy">คัดลอกรหัสของฉัน</button><input id="restoreKey" type="password" placeholder="วางรหัสจากเครื่องเดิม"><button id="restore">ดึงจาก Google Sheets</button><p id="message"></p></dialog>
-<dialog id="config"><div class="row"><h2 class="grow">ตั้งค่า Karao</h2><button class="plain" data-close>✕</button></div><p>Build 1.0.0 • กด Space เพื่อเล่นหรือพัก และ N เพื่อข้ามเพลง</p><label>Google Apps Script Web App<input id="url" placeholder="https://script.google.com/macros/s/…/exec"></label><label>รหัสห้องสำหรับเชื่อมชีตและค้นหา<input id="room" type="password"></label><small>ใช้เฉพาะเซิร์ฟเวอร์ของคุณ รหัสและคิวจะถูกส่งไปยัง URL นี้ อุปกรณ์นี้จะจำค่าที่ตั้งไว้</small><p>หากยังไม่เชื่อม ให้ค้นหาบน YouTube แล้ววางลิงก์เพลงในช่องค้นหา</p><button class="primary" id="apply">บันทึกการตั้งค่า</button></dialog>
+<dialog id="config"><div class="row"><h2 class="grow">ตั้งค่า Karao</h2><button class="plain" data-close>✕</button></div><p>Build 1.0.1 • Space เล่น/พัก · N ถัดไป · P ก่อนหน้า · S หยุด · M ปิดเสียง · R เล่นซ้ำ · ← → เลื่อน 5 วินาที</p><label>รหัสห้องจากชีต Settings ช่อง B2<input id="room" type="password"></label><details><summary>เซิร์ฟเวอร์ Google Apps Script</summary><input id="url" aria-label="URL เซิร์ฟเวอร์" placeholder="https://script.google.com/macros/s/…/exec"><small>ใช้เฉพาะเซิร์ฟเวอร์ของคุณ รหัสและคิวจะถูกส่งไปยัง URL นี้ อุปกรณ์นี้จะจำค่าที่ตั้งไว้</small></details><p>หากยังไม่เชื่อม ให้ค้นหาบน YouTube แล้ววางลิงก์เพลงในช่องค้นหา</p><button class="primary" id="apply">บันทึกการตั้งค่า</button><button id="disconnect" class="plain">ยกเลิกการเชื่อมต่อในเครื่องนี้</button></dialog>
 <div hidden id="toast" role="status"></div><script>'use strict'
 const $=id=>document.getElementById(id), icons={
 mic:'M8 6a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0Z M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6',
@@ -34,6 +34,7 @@ for(let i=0;i<145;i++){
  b.style.height=7+Math.abs(Math.sin(i*1.19)*Math.cos(i*.23))*(30+55*Math.sin(i/145*Math.PI))+'%'
  $('wave').append(b)
 }
+const defaultServer='https://script.google.com/macros/s/AKfycbyiVEao6KrHwyJuNdxsemdz9kJ3SHdV17qmIf-ccN3j7DIiuuhBNsWk1YvqxlDxej0G/exec'
 const read=(k,d)=>JSON.parse(localStorage.getItem('karao:'+k)||'null')??d,write=(k,v)=>localStorage.setItem('karao:'+k,JSON.stringify(v))
 const uid=()=>crypto.randomUUID().replaceAll('-','')
 const fresh=name=>({name,q:[],index:-1,time:0,fav:[],recent:[],rev:0,dirty:true})
@@ -77,7 +78,7 @@ async function sync(){
  }else if(s===state&&!s.dirty&&out.state&&out.state.rev>s.rev){
  stop();s=out.state;register();draw();status('ซิงก์แล้ว ✓')
  }else if(s===state&&!s.dirty)status(out.state?'ซิงก์แล้ว ✓':'ยังไม่มีคิวบนชีต')
- }catch(e){if(s===state){status('บันทึกในเครื่อง • ซิงก์ไม่ได้');$('syncText').textContent=e.message}}
+ }catch(e){if(s===state){status('ซิงก์ไม่ได้ • เก็บในเครื่อง');$('syncText').textContent=e.message;if(s.dirty)toast(e.message==='ตรวจรหัสห้อง'?'รหัสห้องไม่ถูกต้อง กรุณาตรวจในตั้งค่า':'ซิงก์ไม่ได้ ระบบเก็บคิวไว้ในเครื่องแล้ว')}}
  finally{busy=false;if(again){again=false;save(false)}}
 }
 function button(label,act,i){
@@ -89,6 +90,7 @@ function track(t,i,queued){
  let info=document.createElement('div');info.className='grow';let title=document.createElement('b'),sub=document.createElement('small')
  title.textContent=t.title;sub.textContent=t.channel||'YouTube';info.append(title,sub)
  if(queued){
+ sub.textContent=(i===s.index?'เลือกอยู่':String(i+1).padStart(2,'0'))+' · '+sub.textContent
  el.draggable=true;el.ondragstart=()=>drag=i;el.ondragover=e=>e.preventDefault();el.ondrop=e=>{e.preventDefault();if(Number.isInteger(drag))move(drag,i);drag=null};el.ondragend=()=>drag=null
  let pair=document.createElement('div');pair.className='mini'
  let a=button('เลื่อนขึ้น',()=>move(i,i-1),'up'),b=button('เลื่อนลง',()=>move(i,i+1),'down')
@@ -177,7 +179,7 @@ $('screen').onclick=()=>{
  $('screen').innerHTML=icon('screen')+' ปิดจอที่ 2'
  if(current())start(s.index,s.time,playing);else draw()
 }
-window.addEventListener('pagehide',()=>{popup?.close();if(current()&&s.dirty){write(key,s);if(cfg.url&&!busy&&!conflict)navigator.sendBeacon(cfg.url,JSON.stringify({op:'save',room:cfg.room,id:key,state:s}))}})
+window.addEventListener('pagehide',()=>{popup?.close();if(s.dirty){write(key,s);if(cfg.url&&!busy&&!conflict)navigator.sendBeacon(cfg.url,JSON.stringify({op:'save',room:cfg.room,id:key,state:s}))}})
 function show(){
  const items=tab==='find'?results:s[tab]
  $('results').replaceChildren(...items.map((t,i)=>track(t,i,false)))
@@ -217,12 +219,13 @@ for(let g of ['ทั้งหมด','ป๊อป','ลูกทุ่ง','�
  if(g==='ทั้งหมด')b.className='active';$('genres').append(b)
 }
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close())
-$('settings').onclick=()=>{$('url').value=cfg.url||'';$('room').value=cfg.room||'';$('config').showModal()}
+$('disconnect').onclick=()=>{$('url').value='';$('room').value='';$('apply').click()}
+$('settings').onclick=()=>{$('disconnect').hidden=!cfg.url;$('url').value=cfg.url||defaultServer;$('room').value=cfg.room||'';$('config').showModal()}
 $('apply').onclick=()=>{
  let url=$('url').value.trim(),room=$('room').value.trim()
  if(url&&(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)||!room))return alert('ตรวจ URL และรหัสห้อง')
- if(url!==cfg.url){s.rev=0;s.dirty=true;write(key,s)}
- cfg={url,room};write('config',cfg);$('config').close();conflict=false;save(false)
+ if(url&&url!==(cfg.url||cfg.lastUrl)){s.rev=0;s.dirty=true;write(key,s)}
+ cfg={url,room:url?room:'',lastUrl:url||cfg.url||cfg.lastUrl};write('config',cfg);$('config').close();conflict=false;save(false)
 }
 $('user').onclick=()=>{
  $('profiles').replaceChildren(...Object.entries(people).map(([id,n])=>new Option(n,id,false,id===key)))
@@ -246,7 +249,12 @@ $('restore').onclick=async()=>{
  }catch(e){$('message').textContent=e.message}
 }
 document.onkeydown=e=>{if(document.querySelector('dialog[open]')||/INPUT|SELECT|BUTTON/.test(e.target.tagName))return
- if(e.code==='Space'){e.preventDefault();$('play').click()}if(e.code==='KeyN')$('next').click()}
+ if(e.code==='Space'){e.preventDefault();$('play').click()}if(e.code==='KeyN')$('next').click()
+ if(e.code==='KeyP')$('prev').click()
+ if(e.code==='KeyM')$('mute').click()
+ if(e.code==='KeyR')$('repeat').click()
+ if(e.code==='KeyS'&&current()){stop();s.time=0;changed()}
+ if(ready&&['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();s.time=Math.max(0,Math.min(player.getDuration(),s.time+(e.code==='ArrowLeft'?-5:5)));player.seekTo(s.time,true);save()}}
 register();draw();save(false)
 window.addEventListener('online',()=>save(false))
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)save()})
