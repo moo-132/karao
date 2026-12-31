@@ -7,9 +7,14 @@
 @media(max-width:790px){#mirrorBar{gap:6px;padding:10px}#mirrorBar button,#tvInfo button{padding:7px 9px;font-size:13px}#screen{font-size:13px}header{flex-wrap:wrap}#tvInfo{padding:10px 12px 0}.compact #volumeBox{flex-wrap:wrap}.compact #volumeBox input{display:block!important;width:48px}.compact .controls{grid-template-columns:minmax(54px,1fr) auto 1fr}}
 #premium{background:#1b1925;border:1px solid #41384c;border-radius:20px;padding:24px;color:#fff;width:min(446px,92vw);text-align:left;font:15px/1.55 system-ui,sans-serif}#premium::backdrop{background:#05040bd9}#premium h2{font-size:21px;margin:0}#premium p{margin:12px 0;color:#d2cedc}#premium a{color:#ff98b7;text-decoration:none;display:block;padding:8px 0}#premium a.loginYT{color:#fff;background:#c21b39;text-align:center;padding:11px 14px;border-radius:11px;font-weight:700}#premium a:hover{text-decoration:underline}#premium small{font:13px/1.55 system-ui;display:block;margin:12px 0;color:#bbb5c9}#premium button{margin:12px 0 0;font:600 15px system-ui;cursor:pointer;padding:10px 14px;border-radius:12px}#premium button:focus-visible,#premium a:focus-visible{outline:3px solid #ff91b8;outline-offset:3px}#premium [hidden]{display:none!important}.ytBadge{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#fff;background:#2a1c2a;border:1px solid #643048}.ytBadge:before{content:"";display:inline-block;background:linear-gradient(to right,#ff3154,#ff3154);width:16px;height:12px;border-radius:4px}.accountLinks{margin:12px 0}#mirrorBar #premiumOpen{margin-left:auto}#mirrorBar #halt{margin-left:0}@media(max-width:540px){#mirrorBar{gap:5px;padding:9px 7px}#mirrorBar button{font-size:12px;padding:8px 7px}#mirrorBar #premiumOpen:before{display:none}#mirrorBar #premiumOpen{color:#ff92ae}}@media(max-width:355px){#mirrorBar #premiumOpen{margin-left:0}}
 #brakes{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);background:#191924}#brakes button{flex:1;font-size:14px;padding:9px 6px;min-height:44px}#pauseBig{background:#493423;color:#ffd998;border-color:#774e21}#stopBig{background:#46202f;color:#ff96ae;border-color:#76364b}#resumeBig{color:#a7eed7}#brakes button:hover{filter:brightness(1.35)}@media(max-width:560px){#brakes{gap:5px;padding:7px}#brakes button{font-size:12px;padding:7px 2px}}
+#partyBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#1b1827;border-bottom:1px solid #383149;padding:10px 4%}#partyBar button{padding:8px 13px;font-size:14px;min-height:40px}#partyBar strong{font-size:15px}#roomCode{font:700 18px monospace;letter-spacing:1px;color:#ff91b9;user-select:all}#leaveParty{color:#ff99b4;margin-left:auto}#partyError{color:#ff9dbd;display:block}#partyCode{font:20px monospace;text-transform:uppercase;letter-spacing:1px}#partyForm button.primary{width:100%}#partyBar [hidden]{display:none!important}@media(max-width:660px){#partyBar{padding:8px 3%;gap:6px}#partyBar button{font-size:13px;padding:7px 9px}#partyBar small{display:none}#roomCode{font-size:16px}#leaveParty{margin:0}}
 </style>
-<header><div class="brand row"><i data-i="mic"></i>Moo Karao</div><small>Build 1.5.1</small><div class="grow"></div><small id="status">บันทึกในเครื่อง</small><button id="screen" title="เปิดหน้าจอใหญ่"><span data-i="screen"></span>จอใหญ่ ↗</button><button id="queueJump" class="plain" data-i="list" title="คิวเพลง"></button><button id="user"><span id="avatar"></span><span id="name"></span>⌄</button><button id="settings" class="plain" data-i="settings" title="ตั้งค่า"></button></header>
-<main><section><article><div id="mirrorBar" class="row"><button id="here">เล่นที่เครื่องนี้</button><button id="tvMode">ซิงก์จอใหญ่</button><button class="ytBadge" id="premiumOpen" title="บัญชี YouTube Premium">Premium</button><button id="halt">■ หยุด</button></div><div id="brakes" aria-label="คำสั่งจอใหญ่"><button id="pauseBig">Ⅱ พักจอใหญ่</button><button id="resumeBig">▶ เล่นต่อ</button><button id="stopBig">■ หยุดจอใหญ่</button></div><div id="tvInfo" class="row" hidden><small id="syncLabel" class="grow" role="status">กำลังเชื่อมต่อ…</small><button id="roomSetup">ตั้งค่าข้ามเครื่อง</button><button id="linkCopy">คัดลอกลิงก์</button></div><div id="stage"><div id="art"><div id="wave"></div><div class="disc" data-i="mic"></div><b id="headline">พร้อมร้องเพลงแล้วหรือยัง?</b><small id="hint">ค้นหาเพลงหรือวางลิงก์ YouTube ด้านล่าง</small></div><div id="mount" hidden></div></div>
+<header><div class="brand row"><i data-i="mic"></i>Moo Karao</div><small>Build 1.6.0</small><div class="grow"></div><small id="status">บันทึกในเครื่อง</small><button id="screen" title="เปิดหน้าจอใหญ่"><span data-i="screen"></span>จอใหญ่ ↗</button><button id="queueJump" class="plain" data-i="list" title="คิวเพลง"></button><button id="user"><span id="avatar"></span><span id="name"></span>⌄</button><button id="settings" class="plain" data-i="settings" title="ตั้งค่า"></button></header>
+<div id="partyBar"><strong id="partyLabel">ห้องร้องเพลง</strong><span id="roomCode" hidden></span><button id="newParty" class="primary">＋ สร้างห้อง</button><button id="joinParty">เข้าห้อง</button><small id="partyNote">ชวนเพื่อนจัดคิวและควบคุมจอใหญ่ด้วยกัน</small><button id="copyParty" hidden>คัดลอกรหัส</button><button id="inviteParty" hidden>คัดลอกลิงก์เชิญ</button><button id="leaveParty" hidden>ออกจากห้อง</button></div>
+<dialog id="partyDialog" aria-labelledby="partyHeading"><div class="row"><h2 id="partyHeading" class="grow">เข้าห้อง</h2><button class="plain" data-close aria-label="ปิด">✕</button></div>
+<form id="partyForm" style="display:block"><p id="partyHelp"></p><label id="partyField">รหัสห้อง<input id="partyCode" placeholder="XXXX-XXXX-XXXX" autocomplete="off" maxlength="32" spellcheck="false"></label>
+<label>ชื่อผู้จองเพลง<input id="partyName" maxlength="30" required></label><p id="partyError" role="alert"></p><button id="partyGo" class="primary">เข้าห้อง</button></form></dialog>
+<main><section><article><div id="mirrorBar" class="row"><button id="here">เล่นที่เครื่องนี้</button><button id="tvMode">ซิงก์จอใหญ่</button><button class="ytBadge" id="premiumOpen" title="บัญชี YouTube Premium">Premium</button><button id="halt">■ หยุด</button></div><div id="brakes" aria-label="คำสั่งจอใหญ่"><button id="pauseBig">Ⅱ พักจอใหญ่</button><button id="resumeBig">▶ เล่นต่อ</button><button id="stopBig">■ หยุดจอใหญ่</button></div><div id="tvInfo" class="row" hidden><small id="syncLabel" class="grow" role="status">กำลังเชื่อมต่อ…</small><button id="roomSetup">ตั้งค่าข้ามเครื่อง</button><button id="linkCopy">คัดลอกลิงก์จอใหญ่</button></div><div id="stage"><div id="art"><div id="wave"></div><div class="disc" data-i="mic"></div><b id="headline">พร้อมร้องเพลงแล้วหรือยัง?</b><small id="hint">ค้นหาเพลงหรือวางลิงก์ YouTube ด้านล่าง</small></div><div id="mount" hidden></div></div>
 <div id="transport"><div id="now" hidden></div><div class="row progress"><span id="pos">0:00</span><input id="seek" class="grow" type="range" value="0" max="0" aria-label="ตำแหน่งเพลง"><span id="duration">0:00</span></div>
 <div class="controls"><div class="row" id="volumeBox"><button id="mute" title="เปิดหรือปิดเสียง" class="plain" data-i="volume"></button><input id="vol" type="range" value="80" aria-label="ระดับเสียง"></div><div class="row"><button class="plain" id="repeat" title="เล่นซ้ำเพลงนี้" data-i="repeat"></button><button class="plain" id="prev" title="ก่อนหน้า" data-i="prev"></button><button class="primary" id="play" title="เล่นหรือหยุดชั่วคราว" data-i="play"></button><button class="plain" id="next" title="ถัดไป" data-i="next"></button><button class="plain" title="เพลงโปรด" id="heart" data-i="heart"></button></div><div class="row right"><select id="speed" aria-label="ความเร็ว"><option>0.75×</option><option selected>1×</option><option>1.25×</option><option>1.5×</option></select><button class="plain" id="full" title="เต็มจอ" data-i="full"></button></div></div></div></article>
 <nav><button class="plain active" id="find"><span data-i="search"></span>ค้นหาเพลง</button><button class="plain" id="fav">เพลงโปรด</button><button class="plain" id="recent">ประวัติ</button></nav>
@@ -18,7 +23,7 @@
 <dialog id="premium" aria-labelledby="premiumTitle"><div class="row"><h2 id="premiumTitle" class="grow">YouTube Premium</h2><button class="plain" aria-label="ปิดหน้าบัญชี" data-close>✕</button></div>
 <div id="onDevice"><p>ลงชื่อเข้าใช้บัญชี Premium ในเบราว์เซอร์นี้ แล้วกลับมาโหลดเครื่องเล่นใหม่เพื่อใช้สิทธิ์กับวิดีโอ</p><div class="accountLinks"><a href="https://www.youtube.com/paid_memberships" target="_blank" rel="noopener noreferrer" class="loginYT">ลงชื่อเข้าใช้ / ตรวจสมาชิก YouTube ↗</a></div></div>
 <div id="onScreen"><p>ตอนนี้เล่นวิดีโอบนจอใหญ่ เปิด <b>moo-132.github.io/karao/tv/#premium</b> ในเบราว์เซอร์บนจอใหญ่ แล้วลงชื่อเข้าใช้ YouTube ที่จอนั้น</p><p>มือถือใช้จัดคิวและส่งคำสั่งเท่านั้น บัญชีบนมือถือจะไม่ส่งต่อไปที่จอใหญ่</p><button id="premiumCopy">คัดลอกลิงก์ Premium สำหรับจอใหญ่</button></div><small>ใช้ YouTube Premium ที่ยังไม่หมดอายุ หากลิงก์เปิดในแอป ให้เปิด youtube.com ในเบราว์เซอร์เดียวกับ Moo Karao และตรวจว่าไม่ได้บล็อกคุกกี้ YouTube</small><small>บัญชีนี้ใช้กับเครื่องเล่น YouTube เท่านั้น โปรไฟล์และคิว Moo Karao ยังใช้บัญชีเดิม</small><a href="https://support.google.com/youtube/answer/7437519?hl=th" target="_blank" rel="noopener noreferrer">ยังเห็นโฆษณาอยู่? ดูวิธีแก้จาก YouTube ↗</a><button id="reloadPlayer" class="primary">โหลดเครื่องเล่นใหม่</button></dialog><dialog id="profile"><div class="row"><h2 class="grow">โปรไฟล์ของฉัน</h2><button class="plain" data-close>✕</button></div><button id="profileYT" class="ytBadge">บัญชี YouTube Premium</button><p id="syncText"></p><label>เลือกผู้ใช้ในเครื่อง<select id="profiles"></select></label><button id="switchUser">เปิดคิวเดิม</button><hr><label>ชื่อผู้ใช้ใหม่<input id="newName" maxlength="30" placeholder="ชื่อที่แสดง"></label><button class="primary" id="create">สร้างโปรไฟล์</button><p>เปิดคิวจากเครื่องอื่นด้วยรหัสส่วนตัว เก็บรหัสไว้เป็นความลับ</p><button id="copy">คัดลอกรหัสของฉัน</button><input id="restoreKey" type="password" placeholder="วางรหัสจากเครื่องเดิม"><button id="restore">ดึงจาก Google Sheets</button><p id="message"></p></dialog>
-<dialog id="config"><div class="row"><h2 class="grow">ตั้งค่า Moo Karao</h2><button class="plain" data-close>✕</button></div><p>Build 1.5.1 • Space เล่น/พัก · N ถัดไป · P ก่อนหน้า · S หยุด · M ปิดเสียง · R เล่นซ้ำ · ← → เลื่อน 5 วินาที</p><label>รหัสห้องจากชีต Settings ช่อง B2<input id="room" type="password"></label><details><summary>เซิร์ฟเวอร์ Google Apps Script</summary><input id="url" aria-label="URL เซิร์ฟเวอร์" placeholder="https://script.google.com/macros/s/…/exec"><small>ใช้เฉพาะเซิร์ฟเวอร์ของคุณ รหัสและคิวจะถูกส่งไปยัง URL นี้ อุปกรณ์นี้จะจำค่าที่ตั้งไว้</small></details><p>เลือก “ซิงก์จอใหญ่” เพื่อเล่นเฉพาะจอใหญ่ ผู้ที่เปิดลิงก์นี้จะเห็นเพลงที่กำลังเล่น หากเปิดคนละเครื่อง ให้ใส่รหัสห้องที่หน้าหลัก</p><button class="primary" id="apply">บันทึกการตั้งค่า</button><button id="disconnect" class="plain">ยกเลิกการเชื่อมต่อในเครื่องนี้</button></dialog>
+<dialog id="config"><p id="createHint" hidden></p><div class="row"><h2 class="grow">ตั้งค่า Moo Karao</h2><button class="plain" data-close>✕</button></div><p>Build 1.6.0 • Space เล่น/พัก · N ถัดไป · P ก่อนหน้า · S หยุด · M ปิดเสียง · R เล่นซ้ำ · ← → เลื่อน 5 วินาที</p><label>รหัสเชื่อม Google Sheets จาก Settings ช่อง B2 (เฉพาะผู้สร้างห้อง ห้ามส่งให้เพื่อน)<input id="room" type="password"></label><details><summary>เซิร์ฟเวอร์ Google Apps Script</summary><input id="url" aria-label="URL เซิร์ฟเวอร์" placeholder="https://script.google.com/macros/s/…/exec"><small>ใช้เฉพาะเซิร์ฟเวอร์ของคุณ รหัสและคิวจะถูกส่งไปยัง URL นี้ อุปกรณ์นี้จะจำค่าที่ตั้งไว้</small></details><p>เลือก “ซิงก์จอใหญ่” เพื่อเล่นเฉพาะจอใหญ่ ผู้ที่เปิดลิงก์นี้จะเห็นเพลงที่กำลังเล่น หากเปิดคนละเครื่อง ให้ใส่รหัสห้องที่หน้าหลัก</p><button class="primary" id="apply">บันทึกการตั้งค่า</button><button id="disconnect" class="plain">ยกเลิกการเชื่อมต่อในเครื่องนี้</button></dialog>
 <div hidden id="toast" role="status"></div><script>'use strict'
 const $=id=>document.getElementById(id), icons={
 mic:'M8 6a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0Z M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6',
@@ -45,6 +50,15 @@ const read=(k,d)=>JSON.parse(localStorage.getItem('karao:'+k)||'null')??d,write=
 const uid=()=>crypto.randomUUID().replaceAll('-','')
 const fresh=name=>({name,q:[],index:-1,time:0,fav:[],recent:[],rev:0,dirty:true})
 let key=read('current',uid()),people=read('people',{}),s=read(key,fresh('Moo')),cfg=read('config',{}),genre='',tab='find',results=[],timer,notice,request=0
+const cleanCode=v=>String(v||'').trim().replace(/[\s-]/g,'').toLowerCase()
+const validCode=v=>/^[a-f0-9]{12}$/.test(v)
+const prettyCode=v=>v.toUpperCase().match(/.{4}/g).join('-')
+const invitation=cleanCode(new URLSearchParams((location.hash||'').slice(1)).get('join'))
+let party=validCode(read('activeRoom',''))?read('activeRoom',''):'',creating=false
+if(party){
+ cfg={url:defaultServer,party}
+ s=fresh(read('partyName','')||s.name);s.dirty=false
+}
 let player,playing=false,ready=false,epoch=0,repeat=false,drag,volume=80
 const current=()=>s.q[s.index],clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 function toast(t){clearTimeout(notice);$('toast').textContent=t;$('toast').hidden=false;notice=setTimeout(()=>$('toast').hidden=true,3600)}
@@ -52,13 +66,14 @@ function status(t){$('status').textContent=$('syncText').textContent=t}
 function register(){people[key]=s.name;write('people',people);write('current',key);write(key,s)}
 async function api(op,data={}){
  if(!cfg.url)throw Error('ยังไม่ได้เชื่อม Google Sheets')
- const r=await fetch(cfg.url,{method:'POST',body:JSON.stringify({op,room:cfg.room,...data}),signal:AbortSignal.timeout(20000)})
+ const r=await fetch(cfg.url,{method:'POST',body:JSON.stringify({op,...(party?{party}:{room:cfg.room}),...data}),signal:AbortSignal.timeout(20000)})
  const out=await r.json()
  if(out.error)throw Error(out.error)
  return out
 }
 let busy=false,again=false,conflict=false
 function save(change=true,delay=600){
+ if(party)return
  if(change){s.dirty=true;write(key,s)}
  if(!cfg.url)return status('บันทึกในเครื่อง')
  if(conflict)return status('คิวมีการแก้ไขซ้อนกัน')
@@ -66,6 +81,7 @@ function save(change=true,delay=600){
  clearTimeout(timer);timer=setTimeout(sync,delay)
 }
 async function sync(){
+ if(party)return
  if(!cfg.url||conflict)return
  if(busy){again=true;return}
  busy=true;const state=s,id=key,server=cfg
@@ -96,7 +112,7 @@ function track(t,i,queued){
  let info=document.createElement('div');info.className='grow';let title=document.createElement('b'),sub=document.createElement('small')
  title.textContent=t.title;sub.textContent=t.channel||'YouTube';info.append(title,sub)
  if(queued){
- sub.textContent=(i===s.index?'เลือกอยู่':String(i+1).padStart(2,'0'))+' · '+sub.textContent
+ sub.textContent=(i===s.index?'เลือกอยู่':String(i+1).padStart(2,'0'))+' · '+(party&&t.by?'จองโดย '+t.by+' · ':'')+sub.textContent
  el.draggable=true;el.ondragstart=()=>drag=i;el.ondragover=e=>e.preventDefault();el.ondrop=e=>{e.preventDefault();if(Number.isInteger(drag))move(drag,i);drag=null};el.ondragend=()=>drag=null
  let pair=document.createElement('div');pair.className='mini'
  let a=button('เลื่อนขึ้น',()=>move(i,i-1),'up'),b=button('เลื่อนลง',()=>move(i,i+1),'down')
@@ -118,17 +134,19 @@ function draw(){
 }
 function changed(){draw();save()}
 function add(t,now){
+ if(party)return sendTV(now?'now':'add',{song:t,by:s.name,volume,speed:parseFloat($('speed').value)})
  if(s.q.length>=100)return toast('คิวเต็ม 100 เพลง')
  if(now){s.q.splice(s.index+1,0,t);start(s.index+1)}else{s.q.push(t);changed();toast('เพิ่มเพลงเข้าคิวแล้ว')}
 }
-function move(i,j){let active=current();s.q.splice(j,0,...s.q.splice(i,1));s.index=s.q.indexOf(active);changed()}
+function move(i,j){if(party)return sendTV("move",{item:s.q[i]?.key,to:s.q[j]?.key});let active=current();s.q.splice(j,0,...s.q.splice(i,1));s.index=s.q.indexOf(active);changed()}
 function remove(i){
+ if(party)return sendTV("remove",{item:s.q[i]?.key})
  if(i===s.index){let resume=playing;stop();s.index=-1;s.time=0;s.q.splice(i,1);if(resume&&s.q[i])return start(i);if(remote)sendTV('stop');}
  else{s.q.splice(i,1);if(i<s.index)s.index--}
  changed()
 }
-$('clear').onclick=()=>{if(confirm('ล้างคิวและหยุดเพลงที่กำลังเล่น?')){if(remote)sendTV('stop');stop();s.q=[];s.time=0;s.index=-1;changed()}}
-$('shuffle').onclick=()=>{for(let i=s.q.length-1;i>s.index+1;i--){let j=s.index+1+Math.floor(Math.random()*(i-s.index));[s.q[i],s.q[j]]=[s.q[j],s.q[i]]}changed()}
+$('clear').onclick=()=>{if(confirm('ล้างคิวและหยุดเพลงที่กำลังเล่น?')){if(party)return sendTV('clear');if(remote)sendTV('stop');stop();s.q=[];s.time=0;s.index=-1;changed()}}
+$('shuffle').onclick=()=>{if(party)return sendTV('shuffle');for(let i=s.q.length-1;i>s.index+1;i--){let j=s.index+1+Math.floor(Math.random()*(i-s.index));[s.q[i],s.q[j]]=[s.q[j],s.q[i]]}changed()}
 function setPlay(v){playing=v;$('play').innerHTML=icon(v?'pause':'play')}
 function stop(){
  epoch++;ready=false;setPlay(false);try{player?.destroy()}catch{}player=null
@@ -141,6 +159,7 @@ function yt(w){
 }
 async function start(i,time=0,auto=true){
  if(!s.q[i])return toast('ไม่มีเพลงในลำดับนี้')
+ if(party)return sendTV('start',{item:s.q[i].key,volume,speed:parseFloat($('speed').value)})
  stop();s.index=i;s.time=time;let t=current(),token=epoch,w=window
  s.recent=[t,...s.recent.filter(x=>x.id!==t.id)].slice(0,25);changed()
  if(remote)return startRemote(t,time,auto)
@@ -173,10 +192,10 @@ $('speed').onchange=e=>{if(remote)return soundTV();if(ready)player.setPlaybackRa
 $('vol').onchange=soundTV
 $('vol').oninput=e=>{volume=+e.target.value;if(ready)player.setVolume(volume);$('mute').classList.toggle('active',!volume)}
 $('mute').onclick=()=>{$('vol').value=volume?0:80;$('vol').dispatchEvent(new Event('input'));soundTV()}
-$('repeat').onclick=()=>$('repeat').classList.toggle('active',repeat=!repeat)
+$('repeat').onclick=()=>party?sendTV('repeat'):$('repeat').classList.toggle('active',repeat=!repeat)
 $('heart').onclick=()=>{let t=current();if(!t)return toast('เลือกเพลงก่อน');s.fav=s.fav.some(x=>x.id===t.id)?s.fav.filter(x=>x.id!==t.id):[t,...s.fav].slice(0,60);changed()}
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen?.()
-window.addEventListener('pagehide',()=>{if(s.dirty){write(key,s);if(cfg.url&&!busy&&!conflict)navigator.sendBeacon(cfg.url,JSON.stringify({op:'save',room:cfg.room,id:key,state:s}))}})
+window.addEventListener('pagehide',()=>{if(!party&&s.dirty){write(key,s);if(cfg.url&&!busy&&!conflict)navigator.sendBeacon(cfg.url,JSON.stringify({op:'save',room:cfg.room,id:key,state:s}))}})
 function show(){
  const items=tab==='find'?results:s[tab]
  $('results').replaceChildren(...items.map((t,i)=>track(t,i,false)))
@@ -217,7 +236,7 @@ for(let g of ['ทั้งหมด','ป๊อป','ลูกทุ่ง','�
 }
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close())
 $('disconnect').onclick=()=>{$('url').value='';$('room').value='';$('apply').click()}
-$('settings').onclick=()=>{$('disconnect').hidden=!cfg.url;$('url').value=cfg.url||defaultServer;$('room').value=cfg.room||'';$('config').showModal()}
+$('settings').onclick=()=>{$('createHint').hidden=true;$('disconnect').hidden=!cfg.url;$('url').value=cfg.url||defaultServer;$('room').value=cfg.room||'';$('config').showModal()}
 $('apply').onclick=()=>{
  let url=$('url').value.trim(),room=$('room').value.trim()
  if(url&&(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)||!room))return alert('ตรวจ URL และรหัสห้อง')
@@ -254,7 +273,7 @@ document.onkeydown=e=>{if(document.querySelector('dialog[open]')||/INPUT|SELECT|
  if(e.code==='KeyS')$(remote?'stopBig':'halt').click()
  if(ready&&['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();s.time=Math.max(0,Math.min(player.getDuration(),s.time+(e.code==='ArrowLeft'?-5:5)));player.seekTo(s.time,true);save()}}
 const bus=typeof BroadcastChannel==='function'?new BroadcastChannel('karao:single-player:3'):null
-const cloud=()=>!!(cfg.url&&cfg.room)
+const cloud=()=>!!(party||cfg.url&&cfg.room)
 let polling=false,monitorID=0,braking=false,quickBusy=false
 let remote=false, session=0, pending=[], sending=false, timerTV, command=null, dragging=false,lastSaved=0,remoteEnded=false
 let directCmd=null,directFeedback=null,directSeen=0,modeBusy=false
@@ -284,13 +303,13 @@ function sendTV(action,data={}){
  if(!remote||modeBusy)return
  if(action==='pause'||action==='stop'){
  braking=true
- pending=action==='stop'?[]:pending.filter(p=>p.action==='start').slice(-1)
+ pending=party?pending.filter(p=>['add','move','remove','clear','shuffle','repeat'].includes(p.action)||action==='pause'&&['start','now'].includes(p.action)):action==='stop'?[]:pending.filter(p=>p.action==='start').slice(-1)
  }else if(action==='start'||action==='play')braking=false
  const a={action,...data}
  if(['sound','seek'].includes(action)&&pending[pending.length-1]?.action===action)pending.pop()
  pending.push(a)
  if(action==='pause'||action==='stop')setPlay(false)
- if(action==='play'||action==='start'&&a.run)setPlay(true)
+ if(action==='play'||action==='now'||action==='start'&&(party||a.run))setPlay(true)
  $('syncLabel').textContent='กำลังส่งคำสั่ง…'
  tickTV()
 }
@@ -319,6 +338,14 @@ if(bus)bus.onmessage=({data})=>{
 }
 function acceptTV(out){
  if(!out.tv)throw Error('บริการจอใหญ่ยังไม่พร้อม')
+ if(party&&out.list&&out.list.rev>s.rev){
+ const list=out.list
+ const previous=current()?.key
+ s.q=list.q;s.index=list.index;s.rev=list.rev;repeat=list.repeat
+ $('repeat').classList.toggle('active',repeat)
+ if(previous!==current()?.key){s.time=0;if(current())s.recent=[current(),...s.recent.filter(x=>x.id!==current().id)].slice(0,25)}
+ draw();status('คิวร่วม · '+s.q.length+' เพลง')
+ }
  const c=out.cmd?.source?null:out.cmd,f=out.feedback
  const fresh=c&&f&&c.rev===f.rev
  const switched=command?.track!==c?.track
@@ -327,13 +354,14 @@ function acceptTV(out){
  if(c){
  if(document.activeElement!==$('vol')){$('vol').value=volume=c.volume;$('mute').classList.toggle('active',!volume)}
  if(document.activeElement!==$('speed'))$('speed').value=c.speed+'×'
- if(switched&&current()?.id!==c.video){
+ if(!party&&switched&&current()?.id!==c.video){
  const i=s.q.findIndex(t=>t.id===c.video)
  if(i>=0){s.index=i;s.time=c.position;draw()}
  }
  if(fresh&&f.duration&&!dragging&&['playing','paused'].includes(f.status)){
  $('seek').max=f.duration;$('seek').value=f.time;$('duration').textContent=clock(f.duration);$('pos').textContent=clock(f.time)
- if(current()?.id===c.video&&Math.abs(s.time-f.time)>.3){
+ if(party)s.time=f.time
+ else if(current()?.id===c.video&&Math.abs(s.time-f.time)>.3){
  s.time=f.time;s.dirty=true;write(key,s)
  if(Date.now()-lastSaved>15000||!c.run){lastSaved=Date.now();save()}
  }
@@ -344,7 +372,7 @@ function acceptTV(out){
  remoteEnded=!!(fresh&&f.status==='ended')
  setPlay(!!(c?.run&&!remoteEnded&&!(fresh&&['error','blocked','paused','waiting'].includes(f.status))))
  renderMode()
- if(!braking&&!modeBusy&&remoteEnded&&c.run&&current()?.id===c.video&&!pending.length&&read('startedTrack','')===c.track){
+ if(!party&&!braking&&!modeBusy&&remoteEnded&&c.run&&current()?.id===c.video&&!pending.length&&read('startedTrack','')===c.track){
  write('startedTrack','')
  if(repeat)start(s.index)
  else if(s.q[s.index+1])start(s.index+1)
@@ -371,13 +399,14 @@ async function tickTV(){
  try{
  const out=cloud()?await api('control',a):direct(a)
  if(!remote||generation!==session||modeBusy)return
- if(a?.action==='start'&&out.cmd)write('startedTrack',out.cmd.track)
- if(a?.action==='stop')write('startedTrack','')
- if(!pending.length)acceptTV(out)
+ if(party&&a.action==='add')toast('เพิ่มเพลงเข้าคิวห้องแล้ว')
+ if(!party&&a?.action==='start'&&out.cmd)write('startedTrack',out.cmd.track)
+ if(!party&&a?.action==='stop')write('startedTrack','')
+ if(party||!pending.length)acceptTV(out)
  }catch(e){
  if(generation===session){
  $('syncLabel').textContent='เชื่อมต่อไม่ได้ · ตรวจรหัสห้อง'
- if(a)toast('ส่งคำสั่งไม่ได้ กรุณาลองใหม่')
+ if(a)toast(party?e.message:'ส่งคำสั่งไม่ได้ กรุณาลองใหม่')
  }
  }finally{
  sending=false
@@ -401,6 +430,7 @@ $('tvMode').onclick=()=>{
  tickTV()
 }
 $('here').onclick=async()=>{
+ if(party)return
  if(!remote||modeBusy)return
  if(pending.length||sending&&$('syncLabel').textContent==='กำลังส่งคำสั่ง…')return toast('รอคำสั่งก่อนหน้าเสร็จก่อน')
  const mine=command&&read('startedTrack','')===command.track&&current()?.id===command.video
@@ -424,7 +454,7 @@ async function explicitTV(action){
  return
  }
  if(!cloud()&&!directCmd){
- toast('หากใช้คนละเครื่อง ให้ตั้งรหัสห้องที่หน้าแรก')
+ toast('หากใช้คนละเครื่อง ให้เข้าห้องหรือตั้งค่าการเชื่อมต่อ')
  return
  }
  if(quickBusy)return toast('กำลังส่งคำสั่งจอใหญ่')
@@ -440,15 +470,16 @@ $('pauseBig').onclick=()=>explicitTV('pause')
 $('resumeBig').onclick=()=>explicitTV('play')
 $('stopBig').onclick=()=>explicitTV('stop')
 $('halt').onclick=()=>{if(remote)sendTV('stop');else stop();s.time=0;changed()}
-$('screen').onclick=()=>window.open('tv/','_blank','noopener')
+$('screen').onclick=()=>window.open(tvLink(),'_blank','noopener')
 $('linkCopy').onclick=async()=>{
- const url=new URL('tv/',location.href).href
+ const url=tvLink()
  try{await navigator.clipboard.writeText(url);toast('คัดลอกลิงก์จอใหญ่แล้ว')}catch{prompt('ลิงก์จอใหญ่',url)}
 }
 $('seek').onchange=e=>{dragging=false;if(remote&&command)sendTV('seek',{position:+e.target.value})}
 $('seek').onpointercancel=()=>dragging=false
 document.addEventListener('visibilitychange',()=>{if(remote&&!document.hidden)tickTV()})
-remote=read('tvMode',false)
+function tvLink(premium=false){return new URL('tv/'+(party?'#room='+party+(premium?'&premium=1':''):premium?'#premium':''),location.href).href}
+remote=!!party||read('tvMode',false)
 if(remote)setTimeout(tickTV,0)
 
 function showPremium(){
@@ -461,7 +492,7 @@ function showPremium(){
 $('premiumOpen').onclick=showPremium
 $('profileYT').onclick=()=>{$('profile').close();showPremium()}
 $('premiumCopy').onclick=async()=>{
- const url=new URL('tv/#premium',location.href).href
+ const url=tvLink(true)
  try{await navigator.clipboard.writeText(url);$('premiumCopy').textContent='คัดลอกแล้ว ✓'}catch{prompt('ลิงก์ Premium สำหรับจอใหญ่',url)}
 }
 $('reloadPlayer').onclick=()=>{
@@ -472,7 +503,66 @@ $('reloadPlayer').onclick=()=>{
  start(s.index,position||s.time,playing)
  }else toast('เลือกเพลงเพื่อเริ่มเล่นด้วยบัญชี YouTube ในเบราว์เซอร์นี้')
 }
-register();draw();save(false)
+function openParty(make,code=''){
+ if(make&&(!cfg.room||cfg.url!==defaultServer)){
+ $('settings').click()
+ $('createHint').hidden=false;$('createHint').textContent='เชื่อม Google Sheets ของ Moo Karao ก่อน แล้วกดสร้างห้องอีกครั้ง หากมีรหัสเชิญ 12 ตัว ให้เลือก “เข้าห้อง” ที่หน้าแรก'
+ return
+ }
+ creating=make
+ $('partyHeading').textContent=make?'สร้างห้องร้องเพลง':'เข้าห้องด้วยรหัส'
+ $('partyField').hidden=make
+ $('partyCode').required=!make
+ $('partyCode').value=validCode(code)?prettyCode(code):''
+ $('partyName').value=read('partyName','')||s.name
+ $('partyError').textContent=''
+ $('partyHelp').textContent=(make?'เริ่มคิวใหม่แยกจากคิวส่วนตัว ':'')+'ทุกคนที่มีรหัสจะเห็นคิว เพิ่มหรือลบเพลง และควบคุมจอใหญ่ได้'
+ $('partyGo').textContent=make?'สร้างห้อง':'เข้าห้อง'
+ $('partyDialog').showModal()
+}
+$('newParty').onclick=()=>openParty(true)
+$('joinParty').onclick=()=>openParty(false)
+$('partyForm').onsubmit=async e=>{
+ e.preventDefault()
+ const name=$('partyName').value.trim(),code=cleanCode($('partyCode').value),make=creating
+ if(!name)return $('partyError').textContent='กรุณาใส่ชื่อ'
+ if(!make&&!validCode(code))return $('partyError').textContent='รหัสห้องต้องมี 12 ตัว ใช้เลข 0–9 และ A–F'
+ if($('partyGo').disabled)return
+ $('partyGo').disabled=true;$('partyError').textContent=make?'กำลังสร้างห้อง…':'กำลังตรวจรหัส…'
+ try{
+ const payload=make?{op:'partyCreate',room:cfg.room}:{op:'monitor',party:code}
+ const r=await fetch(defaultServer,{method:'POST',body:JSON.stringify(payload),signal:AbortSignal.timeout(25000)})
+ const out=await r.json()
+ if(out.error)throw Error(out.error)
+ const target=make?out.party:code
+ if(!out.list||!validCode(target))throw Error('ไม่พบข้อมูลห้อง')
+ if(!$('partyDialog').open)return
+ write('activeRoom',target);write('partyName',name);location.reload()
+ }catch(err){$('partyError').textContent=err.message||'เชื่อมต่อไม่ได้ ลองอีกครั้ง'}
+ finally{$('partyGo').disabled=false}
+}
+async function copyCode(v,label){try{await navigator.clipboard.writeText(v);toast('คัดลอก'+label+'แล้ว')}catch{prompt(label,v)}}
+$('copyParty').onclick=()=>copyCode(prettyCode(party),'รหัสห้อง')
+$('inviteParty').onclick=()=>copyCode(new URL('./#join='+party,location.href).href,'ลิงก์เชิญ')
+$('leaveParty').onclick=()=>{
+ if(!confirm('ออกจากห้องนี้และกลับไปคิวส่วนตัว? เพลงบนจอใหญ่จะเล่นต่อ เก็บรหัสไว้หากต้องการกลับมา'))return
+ write('activeRoom','');write('tvMode',false);location.reload()
+}
+if(party){
+ $('linkCopy').textContent='คัดลอกลิงก์จอใหญ่'
+ for(const id of ['newParty','joinParty','here','settings','user'])$(id).hidden=true
+ for(const id of ['roomCode','copyParty','inviteParty','leaveParty'])$(id).hidden=false
+ $('partyLabel').textContent='รหัสห้อง'
+ $('roomCode').textContent=prettyCode(party)
+ $('partyNote').textContent='ผู้จอง · '+s.name
+ $('tvMode').textContent='รีโมตห้อง'
+ status('กำลังโหลดคิวห้อง…')
+}else register()
+draw();save(false)
+if(invitation){
+ history.replaceState(null,'',location.pathname+location.search)
+ if(invitation!==party)openParty(false,invitation)
+}
 window.addEventListener('online',()=>save(false))
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)save()})
 </script></html>
