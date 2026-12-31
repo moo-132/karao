@@ -10,7 +10,7 @@
 #partyBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#1b1827;border-bottom:1px solid #383149;padding:10px 4%}#partyBar button{padding:8px 13px;font-size:14px;min-height:40px}#partyBar strong{font-size:15px}#roomCode{font:700 18px monospace;letter-spacing:1px;color:#ff91b9;user-select:all}#leaveParty{color:#ff99b4;margin-left:auto}#partyError{color:#ff9dbd;display:block}#partyCode{font:20px monospace;text-transform:uppercase;letter-spacing:1px}#partyForm button.primary{width:100%}#partyBar [hidden]{display:none!important}@media(max-width:660px){#partyBar{padding:8px 3%;gap:6px}#partyBar button{font-size:13px;padding:7px 9px}#partyBar small{display:none}#roomCode{font-size:16px}#leaveParty{margin:0}}
 #musicMode{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0 4px}#musicMode button{padding:7px 13px;border-radius:999px;font-size:14px}#musicMode button[aria-pressed="true"]{background:#ff6098;color:#23091b;border-color:#ff6098;font-weight:700}#musicMode small{margin-right:4px}#musicMode button:focus-visible{outline:2px solid white;outline-offset:2px}
 </style>
-<header><div class="brand row"><i data-i="mic"></i>Moo Karao</div><small>Build 1.7.0</small><div class="grow"></div><small id="status">บันทึกในเครื่อง</small><button id="screen" title="เปิดหน้าจอใหญ่"><span data-i="screen"></span>จอใหญ่ ↗</button><button id="queueJump" class="plain" data-i="list" title="คิวเพลง"></button><button id="user"><span id="avatar"></span><span id="name"></span>⌄</button><button id="settings" class="plain" data-i="settings" title="ตั้งค่า"></button></header>
+<header><div class="brand row"><i data-i="mic"></i>Moo Karao</div><small>Build 1.7.1</small><div class="grow"></div><small id="status">บันทึกในเครื่อง</small><button id="screen" title="เปิดหน้าจอใหญ่"><span data-i="screen"></span>จอใหญ่ ↗</button><button id="queueJump" class="plain" data-i="list" title="คิวเพลง"></button><button id="user"><span id="avatar"></span><span id="name"></span>⌄</button><button id="settings" class="plain" data-i="settings" title="ตั้งค่า"></button></header>
 <div id="castPanel" hidden style="background:#31203e;padding:14px 4%;border-bottom:1px solid #67426d"><strong>เปิดห้องบน Moo Karao TV</strong><p id="castMessage" role="status"></p><button id="castGo" class="primary">ส่งห้องไปทีวี</button> <button id="castCancel">ยกเลิก</button></div><div id="partyBar"><strong id="partyLabel">ห้องร้องเพลง</strong><span id="roomCode" hidden></span><button id="newParty" class="primary">＋ สร้างห้อง</button><button id="joinParty">เข้าห้อง</button><small id="partyNote">ชวนเพื่อนจัดคิวและควบคุมจอใหญ่ด้วยกัน</small><button id="copyParty" hidden>คัดลอกรหัส</button><button id="inviteParty" hidden>คัดลอกลิงก์เชิญ</button><button id="leaveParty" hidden>ออกจากห้อง</button></div>
 <dialog id="partyDialog" aria-labelledby="partyHeading"><div class="row"><h2 id="partyHeading" class="grow">เข้าห้อง</h2><button class="plain" data-close aria-label="ปิด">✕</button></div>
 <form id="partyForm" style="display:block"><p id="partyHelp"></p><label id="partyField">รหัสห้อง<input id="partyCode" placeholder="XXXX-XXXX-XXXX" autocomplete="off" maxlength="32" spellcheck="false"></label>
@@ -24,7 +24,7 @@
 <dialog id="premium" aria-labelledby="premiumTitle"><div class="row"><h2 id="premiumTitle" class="grow">YouTube Premium</h2><button class="plain" aria-label="ปิดหน้าบัญชี" data-close>✕</button></div>
 <div id="onDevice"><p>ลงชื่อเข้าใช้บัญชี Premium ในเบราว์เซอร์นี้ แล้วกลับมาโหลดเครื่องเล่นใหม่เพื่อใช้สิทธิ์กับวิดีโอ</p><div class="accountLinks"><a href="https://www.youtube.com/paid_memberships" target="_blank" rel="noopener noreferrer" class="loginYT">ลงชื่อเข้าใช้ / ตรวจสมาชิก YouTube ↗</a></div></div>
 <div id="onScreen"><p>ตอนนี้เล่นวิดีโอบนจอใหญ่ เปิด <b>moo-132.github.io/karao/tv/#premium</b> ในเบราว์เซอร์บนจอใหญ่ แล้วลงชื่อเข้าใช้ YouTube ที่จอนั้น</p><p>มือถือใช้จัดคิวและส่งคำสั่งเท่านั้น บัญชีบนมือถือจะไม่ส่งต่อไปที่จอใหญ่</p><button id="premiumCopy">คัดลอกลิงก์ Premium สำหรับจอใหญ่</button></div><small>ใช้ YouTube Premium ที่ยังไม่หมดอายุ หากลิงก์เปิดในแอป ให้เปิด youtube.com ในเบราว์เซอร์เดียวกับ Moo Karao และตรวจว่าไม่ได้บล็อกคุกกี้ YouTube</small><small>บัญชีนี้ใช้กับเครื่องเล่น YouTube เท่านั้น โปรไฟล์และคิว Moo Karao ยังใช้บัญชีเดิม</small><a href="https://support.google.com/youtube/answer/7437519?hl=th" target="_blank" rel="noopener noreferrer">ยังเห็นโฆษณาอยู่? ดูวิธีแก้จาก YouTube ↗</a><button id="reloadPlayer" class="primary">โหลดเครื่องเล่นใหม่</button></dialog><dialog id="profile"><div class="row"><h2 class="grow">โปรไฟล์ของฉัน</h2><button class="plain" data-close>✕</button></div><button id="profileYT" class="ytBadge">บัญชี YouTube Premium</button><p id="syncText"></p><label>เลือกผู้ใช้ในเครื่อง<select id="profiles"></select></label><button id="switchUser">เปิดคิวเดิม</button><hr><label>ชื่อผู้ใช้ใหม่<input id="newName" maxlength="30" placeholder="ชื่อที่แสดง"></label><button class="primary" id="create">สร้างโปรไฟล์</button><p>เปิดคิวจากเครื่องอื่นด้วยรหัสส่วนตัว เก็บรหัสไว้เป็นความลับ</p><button id="copy">คัดลอกรหัสของฉัน</button><input id="restoreKey" type="password" placeholder="วางรหัสจากเครื่องเดิม"><button id="restore">ดึงจาก Google Sheets</button><p id="message"></p></dialog>
-<dialog id="config"><p id="createHint" hidden></p><div class="row"><h2 class="grow">ตั้งค่า Moo Karao</h2><button class="plain" data-close>✕</button></div><p>Build 1.7.0 • Space เล่น/พัก · N ถัดไป · P ก่อนหน้า · S หยุด · M ปิดเสียง · R เล่นซ้ำ · ← → เลื่อน 5 วินาที</p><label>รหัสเชื่อม Google Sheets จาก Settings ช่อง B2 (เฉพาะผู้สร้างห้อง ห้ามส่งให้เพื่อน)<input id="room" type="password"></label><details><summary>เซิร์ฟเวอร์ Google Apps Script</summary><input id="url" aria-label="URL เซิร์ฟเวอร์" placeholder="https://script.google.com/macros/s/…/exec"><small>ใช้เฉพาะเซิร์ฟเวอร์ของคุณ รหัสและคิวจะถูกส่งไปยัง URL นี้ อุปกรณ์นี้จะจำค่าที่ตั้งไว้</small></details><p>เลือก “ซิงก์จอใหญ่” เพื่อเล่นเฉพาะจอใหญ่ จอใหญ่หลักเปิดได้โดยไม่ต้องกรอกรหัสบน TV เมื่อเชื่อม Google Sheets ในมือถือแล้ว กดซิงก์จอใหญ่เพื่อควบคุม หากใช้ห้องเฉพาะ ให้เลือกเข้าห้องบน TV หรือเปิดลิงก์ของห้องนั้น</p><button class="primary" id="apply">บันทึกการตั้งค่า</button><button id="disconnect" class="plain">ยกเลิกการเชื่อมต่อในเครื่องนี้</button></dialog>
+<dialog id="config"><p id="createHint" hidden></p><div class="row"><h2 class="grow">ตั้งค่า Moo Karao</h2><button class="plain" data-close>✕</button></div><p>Build 1.7.1 • Space เล่น/พัก · N ถัดไป · P ก่อนหน้า · S หยุด · M ปิดเสียง · R เล่นซ้ำ · ← → เลื่อน 5 วินาที</p><label>รหัสเชื่อม Google Sheets จาก Settings ช่อง B2 (เฉพาะผู้สร้างห้อง ห้ามส่งให้เพื่อน)<input id="room" type="password"></label><details><summary>เซิร์ฟเวอร์ Google Apps Script</summary><input id="url" aria-label="URL เซิร์ฟเวอร์" placeholder="https://script.google.com/macros/s/…/exec"><small>ใช้เฉพาะเซิร์ฟเวอร์ของคุณ รหัสและคิวจะถูกส่งไปยัง URL นี้ อุปกรณ์นี้จะจำค่าที่ตั้งไว้</small></details><p>เลือก “ซิงก์จอใหญ่” เพื่อเล่นเฉพาะจอใหญ่ จอใหญ่หลักเปิดได้โดยไม่ต้องกรอกรหัสบน TV เมื่อเชื่อม Google Sheets ในมือถือแล้ว กดซิงก์จอใหญ่เพื่อควบคุม หากใช้ห้องเฉพาะ ให้เลือกเข้าห้องบน TV หรือเปิดลิงก์ของห้องนั้น</p><button class="primary" id="apply">บันทึกการตั้งค่า</button><button id="disconnect" class="plain">ยกเลิกการเชื่อมต่อในเครื่องนี้</button></dialog>
 <div hidden id="toast" role="status"></div><script>'use strict'
 const $=id=>document.getElementById(id), icons={
 mic:'M8 6a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0Z M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6',
@@ -65,9 +65,48 @@ let autoEnabled=read('autoNext',true)!==false,autoTicket=0,autoBusy=false,autoPo
 let musicMode=read('musicMode','karaoke')==='mv'?'mv':'karaoke';
 const modeLabel=()=>musicMode==='mv'?'เพลงทั่วไป (MV)':'คาราโอเกะ';
 const karaokePattern=/คาราโอเกะ|คาราโอเก๋|karaoke|instrumental|backing\s*track|minus\s*one|ไม่มีเสียงร้อง|ตัดเสียงร้อง|ดนตรีเปล่า|no\s*vocals?/i;
-function modeMatches(t){const title=String(t?.title||''),channel=String(t?.channel||'');return musicMode==='mv'?!karaokePattern.test(title+' '+channel):karaokePattern.test(title+' '+channel)||t?.mode==='karaoke'}
-function modeResults(items){return (Array.isArray(items)?items:[]).filter(t=>t&&/^[A-Za-z0-9_-]{11}$/.test(t.id)).filter(t=>musicMode==='mv'?!karaokePattern.test(String(t.title||'')+' '+String(t.channel||'')):true).map(t=>({...t,mode:musicMode})).sort((a,b)=>musicMode==='karaoke'?Number(karaokePattern.test(String(b.title||'')+' '+String(b.channel||'')))-Number(karaokePattern.test(String(a.title||'')+' '+String(a.channel||''))):Number(/official|music video|\bmv\b/i.test(String(b.title||'')))-Number(/official|music video|\bmv\b/i.test(String(a.title||''))))}
-function queryFor(seed){return [seed,musicMode==='mv'?'official music video -karaoke -คาราโอเกะ -instrumental':'คาราโอเกะ karaoke'].filter(Boolean).join(' ')}
+const commentaryPattern=/(?:^|[^a-z])react(?:ion|ing|s|or)|(?:^|[^a-z])react(?:[^a-z]|$)|รีแอ็?[กค]|รีเอ็?[กค]|รีแอชัน|รีแอชั่น|ปฏิกิริยาเมื่อ|รีวิว|วิเคราะห์|แกะเพลง|สอนเล่น|สอนร้อง|ดูครั้งแรก|ฟังครั้งแรก|ครั้งแรกที่ฟัง|ฟังไปด้วยกัน|เปิดใจฟัง|ชาวต่างชาติฟัง|ฝรั่งฟัง|คอมเมนต์|คอมเมนท์|리액션|リアクション|reacci[oó]n|\b(?:reviews?|breakdown|explained|analysis|first\s*(?:time\s*)?(?:listen|hearing|watching)|listening\s*party|vocal\s*coach|reacting|behind\s*the\s*scenes|teaser|trailer|shorts|tutorial|interview|podcast)\b/i
+function cleanText(value){
+ return String(value||'').normalize('NFKC').toLowerCase().replace(/&(?:amp|quot|lt|gt|apos|#\d+);/g,' ').replace(/[\u200b-\u200f\ufeff]/g,'').replace(/[_|/:#.-]+/g,' ').replace(/\s+/g,' ').trim()
+}
+function musicCandidate(t){
+ const title=cleanText(t.title),channel=cleanText(t.channel),all=title+' '+channel
+ return !!title&&!karaokePattern.test(all)&&!commentaryPattern.test(all)&&!/(?:react|reactz|reactor|reactors)$/.test(channel)&&!/(?:reaction|reacting|reacts|firsttimehearing|firsttimelistening|รีแอ[กค]|รีแอ็[กค])/.test(all.replace(/\s/g,''))
+}
+function modeMatches(t){
+ if(musicMode==='mv')return musicCandidate(t)
+ return karaokePattern.test(t.title+' '+t.channel)||t?.mode==='karaoke'
+}
+function musicScore(t,seed){
+ const title=cleanText(t.title),channel=cleanText(t.channel),phrase=cleanText(seed)
+ const mv=/\b(?:m\s*v|music video|video clip|official video)\b|มิวสิควิดีโอ/.test(title)
+ const official=/\bofficial\b|ออฟฟิเชียล/.test(title)
+ const audio=/\b(?:audio|lyric[s]?|visualizer)\b/.test(title)
+ const artist=/vevo$|\b(?:topic|official|records|entertainment|music)\b|แกรมมี่/.test(channel)
+ let score=mv&&official?38:mv?25:official&&audio?23:official?16:audio?9:0
+ if(artist)score+=12
+ if(phrase){
+ const tokens=phrase.split(' ').filter(Boolean)
+ score+=Math.round(36*tokens.filter(word=>(title+' '+channel).includes(word)).length/tokens.length)
+ if(title.includes(phrase))score+=26
+ if(title.startsWith(phrase)||channel.startsWith(phrase))score+=9
+ }
+ if(!/cover|คัฟเว|remix|รีมิกซ์|live|สด|acoustic|sped up|slowed|รวมเพลง/.test(phrase)&&/\b(?:cover|remix|live|acoustic|sped up|slowed|medley|playlist|nightcore)\b|คัฟเว|โคฟเว|รวมเพลง|แสดงสด|รีมิกซ์/.test(title))score-=32
+ return score
+}
+function modeResults(items,seed=''){
+ const ids=new Set(),mv=musicMode==='mv'
+ return (Array.isArray(items)?items:[]).filter(t=>{
+ if(!t||!/^[A-Za-z0-9_-]{11}$/.test(t.id)||ids.has(t.id)||(mv&&!musicCandidate(t)))return false
+ ids.add(t.id);return true
+ }).map(t=>({...t,mode:musicMode})).sort((a,b)=>mv?musicScore(b,seed)-musicScore(a,seed):Number(karaokePattern.test(b.title+' '+b.channel))-Number(karaokePattern.test(a.title+' '+a.channel)))
+}
+function queryFor(seed,alternate=false){
+ if(musicMode!=='mv')return [seed,'คาราโอเกะ karaoke'].filter(Boolean).join(' ')
+ const exclude='-reaction -react -reacts -reacting -รีแอค -รีแอคชั่น -รีวิว -karaoke -คาราโอเกะ -instrumental'
+ const words=[seed||'เพลงไทยยอดนิยม',alternate?'official MV':''].filter(Boolean).join(' ')
+ return words.slice(0,219-exclude.length).trim()+' '+exclude
+}
 function modeUI(){for(const [id,m] of [['modeKaraoke','karaoke'],['modeMV','mv']])$(id).setAttribute('aria-pressed',String(musicMode===m));$('term').placeholder=musicMode==='mv'?'ชื่อเพลง ศิลปิน หรือวางลิงก์ MV':'ชื่อเพลง ศิลปิน หรือวางลิงก์คาราโอเกะ'}
 const current=()=>s.q[s.index],clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 function toast(t){clearTimeout(notice);$('toast').textContent=t;$('toast').hidden=false;notice=setTimeout(()=>$('toast').hidden=true,3600)}
@@ -263,10 +302,24 @@ $('search').onsubmit=async e=>{
  return
  }
  if(/^https?:/i.test(q))return toast('ตรวจสอบลิงก์ YouTube อีกครั้ง')
- q=queryFor([q,genre].filter(Boolean).join(' '))
+ const term=q,seed=[term,genre].filter(Boolean).join(' ')
+ q=queryFor(seed,musicMode==='mv'&&!term)
  if(!cfg.url)return fallback(q)
  $('results').textContent='กำลังค้นหาบน YouTube…'
- try{let r=await api('search',{q});if(id!==request)return;results=modeResults(r.items);show();if(!results.length)fallback(q)}
+ try{
+ const r=await api('search',{q});if(id!==request)return
+ results=modeResults(r.items,term)
+ if(musicMode==='mv'&&term&&(!results.length||!results.some(t=>musicScore(t,'')>=20))){
+ const other=queryFor(seed,true)
+ if(other!==q){
+ try{
+ const extra=await api('search',{q:other});if(id!==request)return
+ results=modeResults([...results,...(extra.items||[])],term)
+ }catch{if(id!==request)return}
+ }
+ }
+ show();if(!results.length)fallback(q)
+ }
  catch(err){if(id===request){fallback(q);toast('ค้นหาในแอปไม่ได้ ตรวจการเชื่อมต่อหรือโควตา YouTube')}}
 }
 for(let g of ['ทั้งหมด','ป๊อป','ลูกทุ่ง','เพื่อชีวิต','ร็อก','หมอลำ','ยุค 90','สากล','K-Pop']){
