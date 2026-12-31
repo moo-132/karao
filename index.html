@@ -10,8 +10,8 @@
 #partyBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#1b1827;border-bottom:1px solid #383149;padding:10px 4%}#partyBar button{padding:8px 13px;font-size:14px;min-height:40px}#partyBar strong{font-size:15px}#roomCode{font:700 18px monospace;letter-spacing:1px;color:#ff91b9;user-select:all}#leaveParty{color:#ff99b4;margin-left:auto}#partyError{color:#ff9dbd;display:block}#partyCode{font:20px monospace;text-transform:uppercase;letter-spacing:1px}#partyForm button.primary{width:100%}#partyBar [hidden]{display:none!important}@media(max-width:660px){#partyBar{padding:8px 3%;gap:6px}#partyBar button{font-size:13px;padding:7px 9px}#partyBar small{display:none}#roomCode{font-size:16px}#leaveParty{margin:0}}
 #musicMode{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0 4px}#musicMode button{padding:7px 13px;border-radius:999px;font-size:14px}#musicMode button[aria-pressed="true"]{background:#ff6098;color:#23091b;border-color:#ff6098;font-weight:700}#musicMode small{margin-right:4px}#musicMode button:focus-visible{outline:2px solid white;outline-offset:2px}
 </style>
-<header><div class="brand row"><i data-i="mic"></i>Moo Karao</div><small>Build 1.6.4</small><div class="grow"></div><small id="status">บันทึกในเครื่อง</small><button id="screen" title="เปิดหน้าจอใหญ่"><span data-i="screen"></span>จอใหญ่ ↗</button><button id="queueJump" class="plain" data-i="list" title="คิวเพลง"></button><button id="user"><span id="avatar"></span><span id="name"></span>⌄</button><button id="settings" class="plain" data-i="settings" title="ตั้งค่า"></button></header>
-<div id="partyBar"><strong id="partyLabel">ห้องร้องเพลง</strong><span id="roomCode" hidden></span><button id="newParty" class="primary">＋ สร้างห้อง</button><button id="joinParty">เข้าห้อง</button><small id="partyNote">ชวนเพื่อนจัดคิวและควบคุมจอใหญ่ด้วยกัน</small><button id="copyParty" hidden>คัดลอกรหัส</button><button id="inviteParty" hidden>คัดลอกลิงก์เชิญ</button><button id="leaveParty" hidden>ออกจากห้อง</button></div>
+<header><div class="brand row"><i data-i="mic"></i>Moo Karao</div><small>Build 1.7.0</small><div class="grow"></div><small id="status">บันทึกในเครื่อง</small><button id="screen" title="เปิดหน้าจอใหญ่"><span data-i="screen"></span>จอใหญ่ ↗</button><button id="queueJump" class="plain" data-i="list" title="คิวเพลง"></button><button id="user"><span id="avatar"></span><span id="name"></span>⌄</button><button id="settings" class="plain" data-i="settings" title="ตั้งค่า"></button></header>
+<div id="castPanel" hidden style="background:#31203e;padding:14px 4%;border-bottom:1px solid #67426d"><strong>เปิดห้องบน Moo Karao TV</strong><p id="castMessage" role="status"></p><button id="castGo" class="primary">ส่งห้องไปทีวี</button> <button id="castCancel">ยกเลิก</button></div><div id="partyBar"><strong id="partyLabel">ห้องร้องเพลง</strong><span id="roomCode" hidden></span><button id="newParty" class="primary">＋ สร้างห้อง</button><button id="joinParty">เข้าห้อง</button><small id="partyNote">ชวนเพื่อนจัดคิวและควบคุมจอใหญ่ด้วยกัน</small><button id="copyParty" hidden>คัดลอกรหัส</button><button id="inviteParty" hidden>คัดลอกลิงก์เชิญ</button><button id="leaveParty" hidden>ออกจากห้อง</button></div>
 <dialog id="partyDialog" aria-labelledby="partyHeading"><div class="row"><h2 id="partyHeading" class="grow">เข้าห้อง</h2><button class="plain" data-close aria-label="ปิด">✕</button></div>
 <form id="partyForm" style="display:block"><p id="partyHelp"></p><label id="partyField">รหัสห้อง<input id="partyCode" placeholder="XXXX-XXXX-XXXX" autocomplete="off" maxlength="32" spellcheck="false"></label>
 <label>ชื่อผู้จองเพลง<input id="partyName" maxlength="30" required></label><p id="partyError" role="alert"></p><button id="partyGo" class="primary">เข้าห้อง</button></form></dialog>
@@ -24,7 +24,7 @@
 <dialog id="premium" aria-labelledby="premiumTitle"><div class="row"><h2 id="premiumTitle" class="grow">YouTube Premium</h2><button class="plain" aria-label="ปิดหน้าบัญชี" data-close>✕</button></div>
 <div id="onDevice"><p>ลงชื่อเข้าใช้บัญชี Premium ในเบราว์เซอร์นี้ แล้วกลับมาโหลดเครื่องเล่นใหม่เพื่อใช้สิทธิ์กับวิดีโอ</p><div class="accountLinks"><a href="https://www.youtube.com/paid_memberships" target="_blank" rel="noopener noreferrer" class="loginYT">ลงชื่อเข้าใช้ / ตรวจสมาชิก YouTube ↗</a></div></div>
 <div id="onScreen"><p>ตอนนี้เล่นวิดีโอบนจอใหญ่ เปิด <b>moo-132.github.io/karao/tv/#premium</b> ในเบราว์เซอร์บนจอใหญ่ แล้วลงชื่อเข้าใช้ YouTube ที่จอนั้น</p><p>มือถือใช้จัดคิวและส่งคำสั่งเท่านั้น บัญชีบนมือถือจะไม่ส่งต่อไปที่จอใหญ่</p><button id="premiumCopy">คัดลอกลิงก์ Premium สำหรับจอใหญ่</button></div><small>ใช้ YouTube Premium ที่ยังไม่หมดอายุ หากลิงก์เปิดในแอป ให้เปิด youtube.com ในเบราว์เซอร์เดียวกับ Moo Karao และตรวจว่าไม่ได้บล็อกคุกกี้ YouTube</small><small>บัญชีนี้ใช้กับเครื่องเล่น YouTube เท่านั้น โปรไฟล์และคิว Moo Karao ยังใช้บัญชีเดิม</small><a href="https://support.google.com/youtube/answer/7437519?hl=th" target="_blank" rel="noopener noreferrer">ยังเห็นโฆษณาอยู่? ดูวิธีแก้จาก YouTube ↗</a><button id="reloadPlayer" class="primary">โหลดเครื่องเล่นใหม่</button></dialog><dialog id="profile"><div class="row"><h2 class="grow">โปรไฟล์ของฉัน</h2><button class="plain" data-close>✕</button></div><button id="profileYT" class="ytBadge">บัญชี YouTube Premium</button><p id="syncText"></p><label>เลือกผู้ใช้ในเครื่อง<select id="profiles"></select></label><button id="switchUser">เปิดคิวเดิม</button><hr><label>ชื่อผู้ใช้ใหม่<input id="newName" maxlength="30" placeholder="ชื่อที่แสดง"></label><button class="primary" id="create">สร้างโปรไฟล์</button><p>เปิดคิวจากเครื่องอื่นด้วยรหัสส่วนตัว เก็บรหัสไว้เป็นความลับ</p><button id="copy">คัดลอกรหัสของฉัน</button><input id="restoreKey" type="password" placeholder="วางรหัสจากเครื่องเดิม"><button id="restore">ดึงจาก Google Sheets</button><p id="message"></p></dialog>
-<dialog id="config"><p id="createHint" hidden></p><div class="row"><h2 class="grow">ตั้งค่า Moo Karao</h2><button class="plain" data-close>✕</button></div><p>Build 1.6.4 • Space เล่น/พัก · N ถัดไป · P ก่อนหน้า · S หยุด · M ปิดเสียง · R เล่นซ้ำ · ← → เลื่อน 5 วินาที</p><label>รหัสเชื่อม Google Sheets จาก Settings ช่อง B2 (เฉพาะผู้สร้างห้อง ห้ามส่งให้เพื่อน)<input id="room" type="password"></label><details><summary>เซิร์ฟเวอร์ Google Apps Script</summary><input id="url" aria-label="URL เซิร์ฟเวอร์" placeholder="https://script.google.com/macros/s/…/exec"><small>ใช้เฉพาะเซิร์ฟเวอร์ของคุณ รหัสและคิวจะถูกส่งไปยัง URL นี้ อุปกรณ์นี้จะจำค่าที่ตั้งไว้</small></details><p>เลือก “ซิงก์จอใหญ่” เพื่อเล่นเฉพาะจอใหญ่ จอใหญ่หลักเปิดได้โดยไม่ต้องกรอกรหัสบน TV เมื่อเชื่อม Google Sheets ในมือถือแล้ว กดซิงก์จอใหญ่เพื่อควบคุม หากใช้ห้องเฉพาะ ให้เลือกเข้าห้องบน TV หรือเปิดลิงก์ของห้องนั้น</p><button class="primary" id="apply">บันทึกการตั้งค่า</button><button id="disconnect" class="plain">ยกเลิกการเชื่อมต่อในเครื่องนี้</button></dialog>
+<dialog id="config"><p id="createHint" hidden></p><div class="row"><h2 class="grow">ตั้งค่า Moo Karao</h2><button class="plain" data-close>✕</button></div><p>Build 1.7.0 • Space เล่น/พัก · N ถัดไป · P ก่อนหน้า · S หยุด · M ปิดเสียง · R เล่นซ้ำ · ← → เลื่อน 5 วินาที</p><label>รหัสเชื่อม Google Sheets จาก Settings ช่อง B2 (เฉพาะผู้สร้างห้อง ห้ามส่งให้เพื่อน)<input id="room" type="password"></label><details><summary>เซิร์ฟเวอร์ Google Apps Script</summary><input id="url" aria-label="URL เซิร์ฟเวอร์" placeholder="https://script.google.com/macros/s/…/exec"><small>ใช้เฉพาะเซิร์ฟเวอร์ของคุณ รหัสและคิวจะถูกส่งไปยัง URL นี้ อุปกรณ์นี้จะจำค่าที่ตั้งไว้</small></details><p>เลือก “ซิงก์จอใหญ่” เพื่อเล่นเฉพาะจอใหญ่ จอใหญ่หลักเปิดได้โดยไม่ต้องกรอกรหัสบน TV เมื่อเชื่อม Google Sheets ในมือถือแล้ว กดซิงก์จอใหญ่เพื่อควบคุม หากใช้ห้องเฉพาะ ให้เลือกเข้าห้องบน TV หรือเปิดลิงก์ของห้องนั้น</p><button class="primary" id="apply">บันทึกการตั้งค่า</button><button id="disconnect" class="plain">ยกเลิกการเชื่อมต่อในเครื่องนี้</button></dialog>
 <div hidden id="toast" role="status"></div><script>'use strict'
 const $=id=>document.getElementById(id), icons={
 mic:'M8 6a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0Z M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6',
@@ -596,6 +596,32 @@ if(party){
  status('กำลังโหลดคิวห้อง…')
 }else register()
 draw();save(false)
+function offerScreen(){
+ const fromQR=new URLSearchParams((location.hash||'').slice(1)).get('tv')
+ if(fromQR&&/^[a-f0-9]{32}$/.test(fromQR)){
+ sessionStorage.setItem('mooScreen',JSON.stringify({ticket:fromQR,expires:Date.now()+300000}))
+ history.replaceState(null,'',location.pathname+location.search)
+ }
+ const target=JSON.parse(sessionStorage.getItem('mooScreen')||'null')
+ if(!target||target.expires<Date.now())return
+ const panel=$('castPanel'),send=$('castGo'),msg=$('castMessage')
+ panel.hidden=false;send.hidden=!party
+ msg.textContent=party?'ส่งห้อง '+prettyCode(party)+' เฉพาะเมื่อคุณสแกน QR จากทีวีที่ต้องการใช้ ทุกคนที่เห็นจอจะเข้าห้องได้':'สร้างห้องหรือเข้าห้องด้านล่าง แล้วกดส่งห้องไปทีวี'
+ $('castCancel').onclick=()=>{sessionStorage.removeItem('mooScreen');panel.hidden=true}
+ send.onclick=async()=>{
+ if(!party||send.disabled)return
+ if(!confirm('แสดงรหัสและคิวห้อง '+prettyCode(party)+' บนทีวีที่สแกนใช่ไหม?'))return
+ send.disabled=true;msg.textContent='กำลังส่งห้อง…'
+ try{
+ const result=await api('showRoom',{ticket:target.ticket})
+ if(!result.sent)throw Error('ลองสแกน QR ใหม่')
+ sessionStorage.removeItem('mooScreen')
+ msg.textContent='ส่งห้องแล้ว รอชื่อห้องหรือรหัสปรากฏบนทีวี แล้วเลือกเพลง'
+ send.hidden=true;$('castCancel').textContent='ปิด'
+ }catch(e){msg.textContent=e.message||'ส่งไม่สำเร็จ ลองสแกนใหม่';send.disabled=false}
+ }
+}
+offerScreen()
 if(invitation){
  history.replaceState(null,'',location.pathname+location.search)
  if(invitation!==party)openParty(false,invitation)
@@ -603,3 +629,4 @@ if(invitation){
 window.addEventListener('online',()=>save(false))
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)save()})
 </script></html>
+
