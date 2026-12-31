@@ -137,7 +137,7 @@ function changed(){draw();save()}
 function autoUI(){const b=$('autoNext');b.textContent='Auto Play: '+(autoEnabled?'ON':'OFF');b.classList.toggle('active',autoEnabled);b.setAttribute('aria-pressed',String(autoEnabled));b.disabled=!!party;$('autoHint').textContent=party?'ห้องร่วมยังไม่รองรับ Auto Play':autoBusy?'กำลังหาเพลงแนะนำ…':autoEnabled?'เล่นเพลงแนะนำเมื่อคิวหมด':'หยุดเมื่อคิวหมด'}
 function cancelAuto(){autoTicket++;autoBusy=false;autoUI()}
 $('autoNext').onclick=()=>{autoEnabled=!autoEnabled;write('autoNext',autoEnabled);if(!autoEnabled)cancelAuto();else autoUI()}
-function recommended(items){const blocked=new Set([...(s.q||[]).map(t=>t.id),...(s.recent||[]).map(t=>t.id),...autoUsed]);return (Array.isArray(items)?items:[]).find(t=>t&&/^[\\w-]{11}$/.test(t.id)&&!blocked.has(t.id))}
+function recommended(items){const blocked=new Set([...(s.q||[]).map(t=>t.id),...(s.recent||[]).map(t=>t.id),...autoUsed]);return (Array.isArray(items)?items:[]).find(t=>t&&/^[A-Za-z0-9_-]{11}$/.test(t.id)&&!blocked.has(t.id))}
 async function advanceAfterEnd(){
  if(party)return;
  if(repeat&&current())return start(s.index);
