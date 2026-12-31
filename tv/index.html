@@ -2,12 +2,31 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#000;font:clamp(16px,2.2vw,36px) system-ui,sans-serif;color:white}main,#video,iframe{position:fixed;inset:0;width:100%;height:100%;border:0}main{display:grid;place-content:center;justify-items:center;text-align:center;background:radial-gradient(ellipse at 25% 25%,#501333,transparent 58%),radial-gradient(ellipse at 90% 90%,#39206b,transparent 56%),#100d1c}h1{font:800 8vw Arial;letter-spacing:-.5vw;margin:1vw 0}b{font:bold 2vw Arial;background:#ff558c;color:#230b19;border-radius:.6vw;letter-spacing:0;padding:.4vw .8vw;vertical-align:super}p{color:#d2c6df;margin:.5em}small{font-size:60%;color:#c4b7d7;margin:1.4em auto}button{padding:.6em 1.6em;background:#ff6098;color:#19091b;font:600 85% system-ui;border:0;border-radius:50px;margin-top:1em}button:focus{outline:3px solid white;outline-offset:5px}svg{height:6vw;stroke:#ff6098;stroke-linecap:round;stroke-width:5;fill:none}#video:empty,[hidden]{display:none!important}
 #premium{background:#1b1925;border:1px solid #41384c;border-radius:20px;padding:24px;color:#fff;width:min(446px,92vw);text-align:left;font:15px/1.55 system-ui,sans-serif}#premium::backdrop{background:#05040bd9}#premium h2{font-size:21px;margin:0}#premium p{margin:12px 0;color:#d2cedc}#premium a{color:#ff98b7;text-decoration:none;display:block;padding:8px 0}#premium a.loginYT{color:#fff;background:#c21b39;text-align:center;padding:11px 14px;border-radius:11px;font-weight:700}#premium a:hover{text-decoration:underline}#premium small{font:13px/1.55 system-ui;display:block;margin:12px 0;color:#bbb5c9}#premium button{margin:12px 0 0;font:600 15px system-ui;cursor:pointer;padding:10px 14px;border-radius:12px}#premium button:focus-visible,#premium a:focus-visible{outline:3px solid #ff91b8;outline-offset:3px}#premium [hidden]{display:none!important}.ytBadge{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#fff;background:#2a1c2a;border:1px solid #643048}.ytBadge:before{content:"";display:inline-block;background:linear-gradient(to right,#ff3154,#ff3154);width:16px;height:12px;border-radius:4px}.accountLinks{margin:12px 0}#premium{width:min(620px,92vw);font-size:clamp(15px,1.35vw,26px);max-height:90vh}#premium h2{font-size:1.28em}#premium small{font-size:.87em}#premium button{font-size:.95em}#premiumOpen{font-size:68%;margin:.7em 0 0;padding:.65em 1.35em}#idle small{margin:.7em auto}#idle{overflow:auto}#idle h1{font-size:7vw}#idle p{font-size:.88em}@media(max-height:480px){#idle svg{display:none}#idle h1{font-size:2em}#idle button{margin-top:.6em}}
+#tvRoom{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:.55em;margin-top:.7em}#tvRoom button{margin:0;padding:.5em 1em;font-size:75%;background:#3b314d;color:white}#tvCode{font:bold 95% monospace;color:#ff9cc2;user-select:all}#idle{overflow:auto;align-content:safe center}#idle h1{font-size:min(8vw,10vh)}#idle p{font-size:80%}#idle button{margin-top:.5em}#idle small{margin:.6em}#tvRoom input{width:17ch;max-width:65vw;font:95% monospace;color:white;background:#18131e;border:1px solid #856988;padding:.5em;border-radius:.5em;text-transform:uppercase}@media(max-height:450px){#idle svg{display:none}}
 </style>
-<body tabindex="-1"><main id="idle"><svg viewBox="0 0 100 60"><path d="M5 28v4m10-12v20m10-32v44m10-30v16m10-34v52m10-39v26m10-33v40m10-28v16m10-20v24m10-14v4"/></svg><h1>Moo Karao <b>จอใหญ่</b></h1><strong id="status">กำลังเชื่อมต่อ…</strong><p>เลือก “ซิงก์จอใหญ่” ที่หน้าหลัก แล้วกดเล่นเพลง</p><button id="full" autofocus>เปิดเต็มจอ</button><button id="premiumOpen" class="ytBadge">YouTube Premium</button><small>Build 1.5.1</small></main><div id="video"></div><dialog id="premium" aria-labelledby="pt"><h2 id="pt">YouTube Premium บนจอใหญ่</h2><p>ลงชื่อเข้าใช้ที่ YouTube ด้วยบัญชี Premium ในเบราว์เซอร์ของจอนี้ แล้วกลับมาที่ Moo Karao ก่อนเลือกเพลงบนมือถือ</p><div class="accountLinks"><a href="https://www.youtube.com/paid_memberships" target="_blank" rel="noopener noreferrer" class="loginYT">ลงชื่อเข้าใช้ / ตรวจสมาชิก YouTube ↗</a></div><small>ใช้ YouTube Premium ที่ยังไม่หมดอายุ หากลิงก์เปิดในแอป ให้เปิด youtube.com ในเบราว์เซอร์เดียวกับ Moo Karao และตรวจว่าไม่ได้บล็อกคุกกี้ YouTube</small><a href="https://support.google.com/youtube/answer/7437519?hl=th" target="_blank" rel="noopener noreferrer">ยังเห็นโฆษณาอยู่? ดูวิธีแก้จาก YouTube ↗</a><button id="returnScreen">กลับไปจอร้องเพลง</button></dialog>
+<body tabindex="-1"><main id="idle"><svg viewBox="0 0 100 60"><path d="M5 28v4m10-12v20m10-32v44m10-30v16m10-34v52m10-39v26m10-33v40m10-28v16m10-20v24m10-14v4"/></svg><h1>Moo Karao <b>จอใหญ่</b></h1><strong id="status">กำลังเชื่อมต่อ…</strong><p id="tvHelp">เลือก “ซิงก์จอใหญ่” ที่หน้าหลัก หรือกรอกรหัสห้องด้านล่าง</p><form id="tvRoom"><span id="tvCode" hidden></span><input id="tvInput" aria-label="รหัสห้อง" maxlength="32" placeholder="รหัสห้อง 12 ตัว" autocomplete="off"><button id="tvJoin">เข้าห้อง</button><button type="button" id="tvCopy" hidden>คัดลอกรหัส</button><button type="button" id="tvLeave" hidden>ออกจากห้อง</button></form><button id="full" autofocus>เปิดเต็มจอ</button><button id="premiumOpen" class="ytBadge">YouTube Premium</button><small>Build 1.6.0</small></main><div id="video"></div><dialog id="premium" aria-labelledby="pt"><h2 id="pt">YouTube Premium บนจอใหญ่</h2><p>ลงชื่อเข้าใช้ที่ YouTube ด้วยบัญชี Premium ในเบราว์เซอร์ของจอนี้ แล้วกลับมาที่ Moo Karao ก่อนเลือกเพลงบนมือถือ</p><div class="accountLinks"><a href="https://www.youtube.com/paid_memberships" target="_blank" rel="noopener noreferrer" class="loginYT">ลงชื่อเข้าใช้ / ตรวจสมาชิก YouTube ↗</a></div><small>ใช้ YouTube Premium ที่ยังไม่หมดอายุ หากลิงก์เปิดในแอป ให้เปิด youtube.com ในเบราว์เซอร์เดียวกับ Moo Karao และตรวจว่าไม่ได้บล็อกคุกกี้ YouTube</small><a href="https://support.google.com/youtube/answer/7437519?hl=th" target="_blank" rel="noopener noreferrer">ยังเห็นโฆษณาอยู่? ดูวิธีแก้จาก YouTube ↗</a><button id="returnScreen">กลับไปจอร้องเพลง</button></dialog>
 <script>
 const url='https://script.google.com/macros/s/AKfycbyiVEao6KrHwyJuNdxsemdz9kJ3SHdV17qmIf-ccN3j7DIiuuhBNsWk1YvqxlDxej0G/exec',idle=document.getElementById('idle'),box=document.getElementById('video'),msg=document.getElementById('status'),full=document.getElementById('full')
 const client=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
-const bus=typeof BroadcastChannel==='function'?new BroadcastChannel('karao:single-player:3'):null
+const params=new URLSearchParams((location.hash||'').slice(1))
+const room=params.get('room')||'',valid=v=>/^[a-f0-9]{12}$/.test(v),el=id=>document.getElementById(id)
+function goRoom(code){location.replace(location.pathname+location.search+(code?'#room='+code:''));location.reload()}
+el('tvRoom').onsubmit=e=>{
+ e.preventDefault()
+ const code=el('tvInput').value.replace(/[\s-]/g,'').toLowerCase()
+ if(!valid(code)){el('tvHelp').textContent='ใช้รหัส 12 ตัว เลข 0–9 และ A–F';return}
+ goRoom(code)
+}
+el('tvLeave').onclick=()=>goRoom('')
+if(room){
+ el('tvJoin').hidden=el('tvInput').hidden=true
+ el('tvLeave').hidden=el('tvCode').hidden=el('tvCopy').hidden=false
+ const pretty=valid(room)?room.toUpperCase().match(/.{4}/g).join('-'):'—'
+ el('tvCode').textContent='รหัสห้อง '+pretty
+ el('tvHelp').textContent='เปิด moo-132.github.io/karao/ บนมือถือ แล้วเลือก “เข้าห้อง”'
+ el('tvCopy').onclick=async()=>{try{await navigator.clipboard.writeText(pretty);el('tvCopy').textContent='คัดลอกแล้ว'}catch{prompt('รหัสห้อง',pretty)}}
+}
+const bus=!room&&typeof BroadcastChannel==='function'?new BroadcastChannel('karao:single-player:3'):null
 let openedAt=Date.now(),held=false,heldKey='',firstCloud=true
 let local=false,blocked=false,fail=0,token=0,loading=false,player,cmd,ready=false,statusTV='waiting',online=false
 function fullscreen(){
@@ -23,8 +42,8 @@ function accountPage(){
  premium.showModal()
 }
 premiumOpen.onclick=accountPage
-window.addEventListener('hashchange',()=>{if(location.hash==='#premium')accountPage()})
-premium.addEventListener('close',()=>{openedAt=Date.now();firstCloud=true;if(location.hash==='#premium')history.replaceState(null,'',location.pathname+location.search)})
+window.addEventListener('hashchange',()=>{if(location.hash==='#premium')accountPage();else location.reload()})
+premium.addEventListener('close',()=>{openedAt=Date.now();firstCloud=true;if(location.hash==='#premium'||params.get('premium'))history.replaceState(null,'',location.pathname+location.search+(room?'#room='+room:''))})
 document.getElementById('returnScreen').onclick=()=>{premium.close();full.focus()}
 full.onclick=fullscreen
 document.addEventListener('keydown',e=>{
@@ -37,8 +56,9 @@ document.addEventListener('keydown',e=>{
  return
  }
  if(!idle.hidden){
- if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();(document.activeElement===full?premiumOpen:full).focus();return}
- if(document.activeElement===premiumOpen){if(e.keyCode===23){e.preventDefault();premiumOpen.click()}return}
+ const entries=Array.from(idle.querySelectorAll('button,input')).filter(x=>!x.hidden)
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();entries[(entries.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1)+entries.length)%entries.length]?.focus();return}
+ if(entries.includes(document.activeElement)&&document.activeElement!==full){if(e.keyCode===23&&document.activeElement.tagName==='BUTTON'){e.preventDefault();document.activeElement.click()}return}
  }
  if(e.key==='Enter'||e.key==='f'||e.keyCode===23){e.preventDefault();fullscreen()}})
 document.onfullscreenchange=()=>full.hidden=!!document.fullscreenElement
@@ -104,7 +124,7 @@ function apply(next,fromBus=false,serverNow=0){
  if(next.rev!==cmd.rev){const previous=cmd;cmd=next;update(previous)}
  if(!player&&statusTV==='loading')create()
 }
-if(location.hash==='#premium')accountPage()
+if(location.hash==='#premium'||params.get('premium'))accountPage()
 if(bus){
  bus.onmessage=e=>{if(!premium.open&&'cmd' in (e.data||{})){local=!!e.data.cmd;apply(e.data.cmd,true)}}
  const ping=()=>!premium.open&&bus.postMessage({screen:report(),direct:local?cmd:null})
@@ -115,8 +135,9 @@ async function poll(){
  const abort=new AbortController(),t=setTimeout(()=>abort.abort(),14000)
  try{
  const payload=local?{}:report()
- const r=await fetch(url,{method:'POST',signal:abort.signal,body:JSON.stringify({op:'display',client,...payload})})
+ const r=await fetch(url,{method:'POST',signal:abort.signal,body:JSON.stringify({op:'display',client,...(room?{party:room}:{}),...payload})})
  const out=await r.json()
+ if(room&&out.error){msg.textContent=out.error;fail=4;return}
  if(!out.tv)throw Error()
  fail=0
  if(!local)apply(out.cmd?.source?null:out.cmd,false,out.now)
