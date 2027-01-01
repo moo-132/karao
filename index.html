@@ -37,9 +37,12 @@ header #build{display:inline-block;color:#e0caef;font:600 12px/1.4 system-ui;let
 #queue{min-height:0}
 #queue .track .mini{flex-shrink:0}
 @media(max-width:390px){#queueTabs button{font-size:13px;padding:8px 5px}#queueTabs{gap:2px}}
+#partyBar #tvInvite{color:#e4d6ff;border-color:#715393;background:#302341;gap:7px}
+#partyBar #tvInvite[aria-pressed=true]{color:#b5ffe4;border-color:#3c977b;background:#123d35}
+#tvInvite svg{width:18px;height:18px;fill:currentColor;stroke:none}
 </style><script src="./roomqr.js"></script>
-<header><div class="brand row"><i data-i="mic"></i>Moo Karao</div><small id="build">Build 1.7.8</small><div class="grow"></div><small id="status">บันทึกในเครื่อง</small><button id="screen" title="เปิดหน้าจอใหญ่"><span data-i="screen"></span>จอใหญ่ ↗</button><button id="queueJump" class="plain" data-i="list" title="คิวเพลง"></button><button id="user"><span id="avatar"></span><span id="name"></span>⌄</button><button id="settings" class="plain" data-i="settings" title="ตั้งค่า"></button></header>
-<div id="castPanel" hidden style="background:#31203e;padding:14px 4%;border-bottom:1px solid #67426d"><strong>เปิดห้องบน Moo Karao TV</strong><p id="castMessage" role="status"></p><button id="castGo" class="primary">ส่งห้องไปทีวี</button> <button id="castCancel">ยกเลิก</button></div><div id="partyBar"><strong id="partyLabel">ห้องร้องเพลง</strong><span id="roomCode" hidden></span><button id="roomAuto" hidden type="button" aria-pressed="false">Auto Play</button><button id="who" hidden></button><button id="openQR" hidden>QR ชวนเพื่อน</button><button id="returnRoom" hidden>กลับห้องรวม</button><button id="newParty" class="primary">＋ สร้างห้อง</button><button id="joinParty">เข้าห้อง</button><small id="partyNote">ชวนเพื่อนจัดคิวและควบคุมจอใหญ่ด้วยกัน</small><button id="copyParty" hidden>คัดลอกรหัส</button><button id="inviteParty" hidden>คัดลอกลิงก์ชวนเพื่อน</button><button id="leaveParty" hidden>ออกจากห้อง</button></div>
+<header><div class="brand row"><i data-i="mic"></i>Moo Karao</div><small id="build">Build 1.7.9</small><div class="grow"></div><small id="status">บันทึกในเครื่อง</small><button id="screen" title="เปิดหน้าจอใหญ่"><span data-i="screen"></span>จอใหญ่ ↗</button><button id="queueJump" class="plain" data-i="list" title="คิวเพลง"></button><button id="user"><span id="avatar"></span><span id="name"></span>⌄</button><button id="settings" class="plain" data-i="settings" title="ตั้งค่า"></button></header>
+<div id="castPanel" hidden style="background:#31203e;padding:14px 4%;border-bottom:1px solid #67426d"><strong>เปิดห้องบน Moo Karao TV</strong><p id="castMessage" role="status"></p><button id="castGo" class="primary">ส่งห้องไปทีวี</button> <button id="castCancel">ยกเลิก</button></div><div id="partyBar"><strong id="partyLabel">ห้องร้องเพลง</strong><span id="roomCode" hidden></span><button id="roomAuto" hidden type="button" aria-pressed="false">Auto Play</button><button id="who" hidden></button><button id="openQR" hidden>QR ชวนเพื่อน</button><button id="tvInvite" type="button" hidden disabled aria-pressed="false" title="ผู้สแกนจะเข้าห้องและควบคุมเพลงได้"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M1 1h8v8H1zM3 3v4h4V3zM11 1h8v8h-8zM13 3v4h4V3zM1 11h8v8H1zM3 13v4h4v-4zM11 11h3v3h-3zM16 11h3v5h-3zM11 16h3v3h-3zM16 17h3v2h-3z"/></svg><span id="tvInviteLabel">แสดง QR บนจอใหญ่</span></button><button id="returnRoom" hidden>กลับห้องรวม</button><button id="newParty" class="primary">＋ สร้างห้อง</button><button id="joinParty">เข้าห้อง</button><small id="partyNote">ชวนเพื่อนจัดคิวและควบคุมจอใหญ่ด้วยกัน</small><button id="copyParty" hidden>คัดลอกรหัส</button><button id="inviteParty" hidden>คัดลอกลิงก์ชวนเพื่อน</button><button id="leaveParty" hidden>ออกจากห้อง</button></div>
 <dialog id="roomQR"><div class="row"><h2 class="grow">สแกนเข้าห้องรวม</h2><button class="plain" data-close aria-label="ปิด">✕</button></div><canvas id="inviteCanvas"></canvas><p>ใครที่มีลิงก์นี้จะเห็นคิวและควบคุมเพลงได้</p><button class="primary" id="copyQR">คัดลอกลิงก์ชวนเพื่อน</button></dialog>
 <dialog id="partyDialog" aria-labelledby="partyHeading"><div class="row"><h2 id="partyHeading" class="grow">เข้าห้อง</h2><button class="plain" data-close aria-label="ปิด">✕</button></div>
 <form id="partyForm" style="display:block"><p id="partyHelp"></p><label id="partyField">รหัสห้อง<input id="partyCode" placeholder="XXXX-XXXX-XXXX" autocomplete="off" maxlength="32" spellcheck="false"></label>
@@ -56,7 +59,7 @@ header #build{display:inline-block;color:#e0caef;font:600 12px/1.4 system-ui;let
 <dialog id="premium" aria-labelledby="premiumTitle"><div class="row"><h2 id="premiumTitle" class="grow">YouTube Premium</h2><button class="plain" aria-label="ปิดหน้าบัญชี" data-close>✕</button></div>
 <div id="onDevice"><p>ลงชื่อเข้าใช้บัญชี Premium ในเบราว์เซอร์นี้ แล้วกลับมาโหลดเครื่องเล่นใหม่เพื่อใช้สิทธิ์กับวิดีโอ</p><div class="accountLinks"><a href="https://www.youtube.com/paid_memberships" target="_blank" rel="noopener noreferrer" class="loginYT">ลงชื่อเข้าใช้ / ตรวจสมาชิก YouTube ↗</a></div></div>
 <div id="onScreen"><p>ตอนนี้เล่นวิดีโอบนจอใหญ่ เปิด <b>moo-132.github.io/karao/tv/#premium</b> ในเบราว์เซอร์บนจอใหญ่ แล้วลงชื่อเข้าใช้ YouTube ที่จอนั้น</p><p>มือถือใช้จัดคิวและส่งคำสั่งเท่านั้น บัญชีบนมือถือจะไม่ส่งต่อไปที่จอใหญ่</p><button id="premiumCopy">คัดลอกลิงก์ Premium สำหรับจอใหญ่</button></div><small>ใช้ YouTube Premium ที่ยังไม่หมดอายุ หากลิงก์เปิดในแอป ให้เปิด youtube.com ในเบราว์เซอร์เดียวกับ Moo Karao และตรวจว่าไม่ได้บล็อกคุกกี้ YouTube</small><small>บัญชีนี้ใช้กับเครื่องเล่น YouTube เท่านั้น โปรไฟล์และคิว Moo Karao ยังใช้บัญชีเดิม</small><a href="https://support.google.com/youtube/answer/7437519?hl=th" target="_blank" rel="noopener noreferrer">ยังเห็นโฆษณาอยู่? ดูวิธีแก้จาก YouTube ↗</a><button id="reloadPlayer" class="primary">โหลดเครื่องเล่นใหม่</button></dialog><dialog id="profile"><div class="row"><h2 class="grow">โปรไฟล์ของฉัน</h2><button class="plain" data-close>✕</button></div><button id="profileYT" class="ytBadge">บัญชี YouTube Premium</button><p id="syncText"></p><label>เลือกผู้ใช้ในเครื่อง<select id="profiles"></select></label><button id="switchUser">เปิดคิวเดิม</button><hr><label>ชื่อผู้ใช้ใหม่<input id="newName" maxlength="30" placeholder="ชื่อที่แสดง"></label><button class="primary" id="create">สร้างโปรไฟล์</button><p>เปิดคิวจากเครื่องอื่นด้วยรหัสส่วนตัว เก็บรหัสไว้เป็นความลับ</p><button id="copy">คัดลอกรหัสของฉัน</button><input id="restoreKey" type="password" placeholder="วางรหัสจากเครื่องเดิม"><button id="restore">ดึงจาก Google Sheets</button><p id="message"></p></dialog>
-<dialog id="config"><p id="createHint" hidden></p><div class="row"><h2 class="grow">ตั้งค่า Moo Karao</h2><button class="plain" data-close>✕</button></div><p>Build 1.7.8 • Space เล่น/พัก · N ถัดไป · P ก่อนหน้า · S หยุด · M ปิดเสียง · R เล่นซ้ำ · ← → เลื่อน 5 วินาที</p><label>รหัสเชื่อม Google Sheets จาก Settings ช่อง B2 (เฉพาะผู้สร้างห้อง ห้ามส่งให้เพื่อน)<input id="room" type="password"></label><details><summary>เซิร์ฟเวอร์ Google Apps Script</summary><input id="url" aria-label="URL เซิร์ฟเวอร์" placeholder="https://script.google.com/macros/s/…/exec"><small>ใช้เฉพาะเซิร์ฟเวอร์ของคุณ รหัสและคิวจะถูกส่งไปยัง URL นี้ อุปกรณ์นี้จะจำค่าที่ตั้งไว้</small></details><p>เลือก “ซิงก์จอใหญ่” เพื่อเล่นเฉพาะจอใหญ่ จอใหญ่หลักเปิดได้โดยไม่ต้องกรอกรหัสบน TV เมื่อเชื่อม Google Sheets ในมือถือแล้ว กดซิงก์จอใหญ่เพื่อควบคุม หากใช้ห้องเฉพาะ ให้เลือกเข้าห้องบน TV หรือเปิดลิงก์ของห้องนั้น</p><button class="primary" id="apply">บันทึกการตั้งค่า</button><button id="disconnect" class="plain">ยกเลิกการเชื่อมต่อในเครื่องนี้</button></dialog>
+<dialog id="config"><p id="createHint" hidden></p><div class="row"><h2 class="grow">ตั้งค่า Moo Karao</h2><button class="plain" data-close>✕</button></div><p>Build 1.7.9 • Space เล่น/พัก · N ถัดไป · P ก่อนหน้า · S หยุด · M ปิดเสียง · R เล่นซ้ำ · ← → เลื่อน 5 วินาที</p><label>รหัสเชื่อม Google Sheets จาก Settings ช่อง B2 (เฉพาะผู้สร้างห้อง ห้ามส่งให้เพื่อน)<input id="room" type="password"></label><details><summary>เซิร์ฟเวอร์ Google Apps Script</summary><input id="url" aria-label="URL เซิร์ฟเวอร์" placeholder="https://script.google.com/macros/s/…/exec"><small>ใช้เฉพาะเซิร์ฟเวอร์ของคุณ รหัสและคิวจะถูกส่งไปยัง URL นี้ อุปกรณ์นี้จะจำค่าที่ตั้งไว้</small></details><p>เลือก “ซิงก์จอใหญ่” เพื่อเล่นเฉพาะจอใหญ่ จอใหญ่หลักเปิดได้โดยไม่ต้องกรอกรหัสบน TV เมื่อเชื่อม Google Sheets ในมือถือแล้ว กดซิงก์จอใหญ่เพื่อควบคุม หากใช้ห้องเฉพาะ ให้เลือกเข้าห้องบน TV หรือเปิดลิงก์ของห้องนั้น</p><button class="primary" id="apply">บันทึกการตั้งค่า</button><button id="disconnect" class="plain">ยกเลิกการเชื่อมต่อในเครื่องนี้</button></dialog>
 <div hidden id="toast" role="status"></div><script>'use strict'
 const $=id=>document.getElementById(id), icons={
 mic:'M8 6a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0Z M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6',
@@ -89,7 +92,19 @@ const prettyCode=v=>v.toUpperCase().match(/.{4}/g).join('-')
 const invitation=cleanCode(new URLSearchParams((location.hash||'').slice(1)).get('join'))
 const storedParty=read('activeRoom',''),lastParty=read('lastParty','')
 let party=validCode(invitation)?invitation:validCode(storedParty)?storedParty:'',creating=false
-let roomVerified=false
+let roomVerified=false,inviteVisible=false,inviteBusy=false
+function inviteUI(){
+ $('tvInvite').hidden=!party
+ $('tvInvite').disabled=!roomVerified||inviteBusy
+ $('tvInvite').setAttribute('aria-pressed',String(inviteVisible))
+ $('tvInviteLabel').textContent=inviteBusy?'กำลังส่ง…':inviteVisible?'ซ่อน QR บนจอใหญ่':'แสดง QR บนจอใหญ่'
+}
+$('tvInvite').onclick=()=>{
+ if(!party||!roomVerified||inviteBusy||!remote||modeBusy)return
+ inviteBusy=true;inviteUI()
+ sendTV('inviteQR',{enabled:!inviteVisible})
+}
+inviteUI()
 if(party){
  cfg={url:defaultServer,party}
  s=fresh(read('partyName','')||('เพื่อน '+uid().slice(0,4).toUpperCase()));s.dirty=false
@@ -704,7 +719,7 @@ function sendTV(action,data={}){
  if(!remote||modeBusy)return
  if(action==='pause'||action==='stop'){
  cancelAuto();braking=true
- pending=party?pending.filter(p=>['add','move','remove','clear','shuffle','repeat','autoplay'].includes(p.action)||action==='pause'&&['start','now'].includes(p.action)):action==='stop'?[]:pending.filter(p=>p.action==='start').slice(-1)
+ pending=party?pending.filter(p=>['add','move','remove','clear','shuffle','repeat','autoplay','inviteQR'].includes(p.action)||action==='pause'&&['start','now'].includes(p.action)):action==='stop'?[]:pending.filter(p=>p.action==='start').slice(-1)
  }else if(action==='start'||action==='play')braking=false
  const a={action,...data}
  if(['sound','seek'].includes(action)&&pending[pending.length-1]?.action===action)pending.pop()
@@ -744,6 +759,7 @@ function acceptTV(out){
  write('activeRoom',party);write('lastParty',party);write('partyName',s.name)
  if(invitation===party)history.replaceState(null,'',location.pathname+location.search)
  }
+ if(party&&typeof out.inviteQR==='boolean'&&!inviteBusy){inviteVisible=out.inviteQR;inviteUI()}
  if(party&&out.list&&out.list.rev>=s.rev){
   autoEnabled=!!out.list.autoPlay;roomAutoMode=out.list.autoMode==='mv'?'mv':'karaoke'
   syncRoomMode()
@@ -811,6 +827,12 @@ async function tickTV(){
  try{
  const out=cloud()?await api('control',a):direct(a)
  if(!remote||generation!==session||modeBusy)return
+ if(party&&a.action==='inviteQR'){
+  if(out.inviteQR!==a.enabled)throw Error('เปลี่ยนการแสดง QR ไม่สำเร็จ')
+  inviteVisible=out.inviteQR
+  toast(inviteVisible?'เปิด QR เข้าห้องบนจอใหญ่แล้ว':'ซ่อน QR บนจอใหญ่แล้ว')
+  return
+ }
  if(party&&a.action==='autoplay'&&out.list)toast(out.list.autoPlay?'เปิด Auto Play ทั้งห้อง · '+(out.list.autoMode==='mv'?'MV':'คาราโอเกะ'):'ปิด Auto Play ทั้งห้องแล้ว')
  if(party&&a.action==='add')toast('เพิ่มเพลงเข้าคิวห้องแล้ว')
  if(!party&&a?.action==='start'&&out.cmd)write('startedTrack',out.cmd.track)
@@ -822,6 +844,7 @@ async function tickTV(){
  if(a)toast(party?e.message:'ส่งคำสั่งไม่ได้ กรุณาลองใหม่')
  }
  }finally{
+ if(party&&a.action==='inviteQR'){inviteBusy=false;inviteUI()}
  if(party&&a.action==='autoplay'){roomAutoSaving=false;syncRoomMode();autoUI()}
  sending=false
  if(remote){if(pending.length)tickTV();else timerTV=setTimeout(tickTV,cloud()?1300:550)}
@@ -1031,6 +1054,7 @@ if(invitation&&!validCode(invitation)){
 window.addEventListener('online',()=>save(false))
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)save()})
 </script></html>
+
 
 
 
