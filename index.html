@@ -46,8 +46,9 @@ header #build{display:inline-block;color:#e0caef;font:600 12px/1.4 system-ui;let
 #queue .pastSong button{min-width:36px;min-height:36px}
 #queue .pastSong .queueAgain{justify-self:start;background:#302441;color:#eadbff;border-color:#604982;padding:5px 10px}
 #queue .pastSong .queueAgain:hover{background:#50376c}
+aside footer.row{flex-wrap:wrap}#clearPlayed{color:#ff98b7;padding:8px 5px}
 </style><script src="./roomqr.js"></script>
-<header><div class="brand row"><i data-i="mic"></i>Moo Karao</div><small id="build">Build 1.7.10</small><div class="grow"></div><small id="status">บันทึกในเครื่อง</small><button id="screen" title="เปิดหน้าจอใหญ่"><span data-i="screen"></span>จอใหญ่ ↗</button><button id="queueJump" class="plain" data-i="list" title="คิวเพลง"></button><button id="user"><span id="avatar"></span><span id="name"></span>⌄</button><button id="settings" class="plain" data-i="settings" title="ตั้งค่า"></button></header>
+<header><div class="brand row"><i data-i="mic"></i>Moo Karao</div><small id="build">Build 1.7.11</small><div class="grow"></div><small id="status">บันทึกในเครื่อง</small><button id="screen" title="เปิดหน้าจอใหญ่"><span data-i="screen"></span>จอใหญ่ ↗</button><button id="queueJump" class="plain" data-i="list" title="คิวเพลง"></button><button id="user"><span id="avatar"></span><span id="name"></span>⌄</button><button id="settings" class="plain" data-i="settings" title="ตั้งค่า"></button></header>
 <div id="castPanel" hidden style="background:#31203e;padding:14px 4%;border-bottom:1px solid #67426d"><strong>เปิดห้องบน Moo Karao TV</strong><p id="castMessage" role="status"></p><button id="castGo" class="primary">ส่งห้องไปทีวี</button> <button id="castCancel">ยกเลิก</button></div><div id="partyBar"><strong id="partyLabel">ห้องร้องเพลง</strong><span id="roomCode" hidden></span><button id="roomAuto" hidden type="button" aria-pressed="false">Auto Play</button><button id="who" hidden></button><button id="openQR" hidden>QR ชวนเพื่อน</button><button id="tvInvite" type="button" hidden disabled aria-pressed="false" title="ผู้สแกนจะเข้าห้องและควบคุมเพลงได้"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M1 1h8v8H1zM3 3v4h4V3zM11 1h8v8h-8zM13 3v4h4V3zM1 11h8v8H1zM3 13v4h4v-4zM11 11h3v3h-3zM16 11h3v5h-3zM11 16h3v3h-3zM16 17h3v2h-3z"/></svg><span id="tvInviteLabel">แสดง QR บนจอใหญ่</span></button><button id="returnRoom" hidden>กลับห้องรวม</button><button id="newParty" class="primary">＋ สร้างห้อง</button><button id="joinParty">เข้าห้อง</button><small id="partyNote">ชวนเพื่อนจัดคิวและควบคุมจอใหญ่ด้วยกัน</small><button id="copyParty" hidden>คัดลอกรหัส</button><button id="inviteParty" hidden>คัดลอกลิงก์ชวนเพื่อน</button><button id="leaveParty" hidden>ออกจากห้อง</button></div>
 <dialog id="roomQR"><div class="row"><h2 class="grow">สแกนเข้าห้องรวม</h2><button class="plain" data-close aria-label="ปิด">✕</button></div><canvas id="inviteCanvas"></canvas><p>ใครที่มีลิงก์นี้จะเห็นคิวและควบคุมเพลงได้</p><button class="primary" id="copyQR">คัดลอกลิงก์ชวนเพื่อน</button></dialog>
 <dialog id="partyDialog" aria-labelledby="partyHeading"><div class="row"><h2 id="partyHeading" class="grow">เข้าห้อง</h2><button class="plain" data-close aria-label="ปิด">✕</button></div>
@@ -61,11 +62,11 @@ header #build{display:inline-block;color:#e0caef;font:600 12px/1.4 system-ui;let
 <div id="results" class="songList" role="region" aria-labelledby="resultLabel" tabindex="0" aria-live="polite">พิมพ์ชื่อเพลง ศิลปิน หรือเลือกแนวเพลง</div></div>
 <div id="relatedBox" class="songBox"><div class="songHead"><div class="grow"><strong id="relatedLabel">เพลงแนะนำแนวเดียวกัน</strong><small id="relatedNote"></small></div><button id="moreRelated" type="button">เปลี่ยนชุด</button></div>
 <div id="relatedList" class="songList" role="region" aria-labelledby="relatedLabel" tabindex="0" aria-live="polite"></div></div></section>
-<aside><div class="row" id="queueTabs" role="group" aria-label="รายการเพลง"><button id="upcomingTab" aria-controls="queue" aria-pressed="true">คิวเพลง <span id="count">0</span></button><button id="pastTab" aria-controls="queue" aria-pressed="false">เล่นผ่านแล้ว <span id="pastCount">0</span></button><div class="grow"></div><button class="plain" id="shuffle" data-i="shuffle" title="สุ่มเพลงที่รอเล่น"></button></div><div id="queue" role="region" aria-labelledby="upcomingTab"></div><div class="row" style="padding:8px 14px;border-top:1px solid var(--line)"><small class="grow" id="autoHint">เล่นเพลงแนะนำเมื่อคิวหมด</small><button id="autoNext" type="button" style="padding:7px 10px;font-size:13px" aria-pressed="true">Auto Play: ON</button></div><footer class="row"><button class="grow" id="add"><span data-i="plus"></span>เพิ่มเพลง</button><button class="plain mut" id="clear"><span data-i="trash"></span>ล้างคิว</button></footer></aside></main>
+<aside><div class="row" id="queueTabs" role="group" aria-label="รายการเพลง"><button id="upcomingTab" aria-controls="queue" aria-pressed="true">คิวเพลง <span id="count">0</span></button><button id="pastTab" aria-controls="queue" aria-pressed="false">เล่นผ่านแล้ว <span id="pastCount">0</span></button><div class="grow"></div><button class="plain" id="shuffle" data-i="shuffle" title="สุ่มเพลงที่รอเล่น"></button></div><div id="queue" role="region" aria-labelledby="upcomingTab"></div><div class="row" style="padding:8px 14px;border-top:1px solid var(--line)"><small class="grow" id="autoHint">เล่นเพลงแนะนำเมื่อคิวหมด</small><button id="autoNext" type="button" style="padding:7px 10px;font-size:13px" aria-pressed="true">Auto Play: ON</button></div><footer class="row"><button class="grow" id="add"><span data-i="plus"></span>เพิ่มเพลง</button><button class="plain mut" id="clear"><span data-i="trash"></span>ล้างคิว</button><button class="plain mut" id="clearPlayed" hidden><span data-i="trash"></span>ล้างเพลงที่เล่นผ่านแล้ว</button></footer></aside></main>
 <dialog id="premium" aria-labelledby="premiumTitle"><div class="row"><h2 id="premiumTitle" class="grow">YouTube Premium</h2><button class="plain" aria-label="ปิดหน้าบัญชี" data-close>✕</button></div>
 <div id="onDevice"><p>ลงชื่อเข้าใช้บัญชี Premium ในเบราว์เซอร์นี้ แล้วกลับมาโหลดเครื่องเล่นใหม่เพื่อใช้สิทธิ์กับวิดีโอ</p><div class="accountLinks"><a href="https://www.youtube.com/paid_memberships" target="_blank" rel="noopener noreferrer" class="loginYT">ลงชื่อเข้าใช้ / ตรวจสมาชิก YouTube ↗</a></div></div>
 <div id="onScreen"><p>ตอนนี้เล่นวิดีโอบนจอใหญ่ เปิด <b>moo-132.github.io/karao/tv/#premium</b> ในเบราว์เซอร์บนจอใหญ่ แล้วลงชื่อเข้าใช้ YouTube ที่จอนั้น</p><p>มือถือใช้จัดคิวและส่งคำสั่งเท่านั้น บัญชีบนมือถือจะไม่ส่งต่อไปที่จอใหญ่</p><button id="premiumCopy">คัดลอกลิงก์ Premium สำหรับจอใหญ่</button></div><small>ใช้ YouTube Premium ที่ยังไม่หมดอายุ หากลิงก์เปิดในแอป ให้เปิด youtube.com ในเบราว์เซอร์เดียวกับ Moo Karao และตรวจว่าไม่ได้บล็อกคุกกี้ YouTube</small><small>บัญชีนี้ใช้กับเครื่องเล่น YouTube เท่านั้น โปรไฟล์และคิว Moo Karao ยังใช้บัญชีเดิม</small><a href="https://support.google.com/youtube/answer/7437519?hl=th" target="_blank" rel="noopener noreferrer">ยังเห็นโฆษณาอยู่? ดูวิธีแก้จาก YouTube ↗</a><button id="reloadPlayer" class="primary">โหลดเครื่องเล่นใหม่</button></dialog><dialog id="profile"><div class="row"><h2 class="grow">โปรไฟล์ของฉัน</h2><button class="plain" data-close>✕</button></div><button id="profileYT" class="ytBadge">บัญชี YouTube Premium</button><p id="syncText"></p><label>เลือกผู้ใช้ในเครื่อง<select id="profiles"></select></label><button id="switchUser">เปิดคิวเดิม</button><hr><label>ชื่อผู้ใช้ใหม่<input id="newName" maxlength="30" placeholder="ชื่อที่แสดง"></label><button class="primary" id="create">สร้างโปรไฟล์</button><p>เปิดคิวจากเครื่องอื่นด้วยรหัสส่วนตัว เก็บรหัสไว้เป็นความลับ</p><button id="copy">คัดลอกรหัสของฉัน</button><input id="restoreKey" type="password" placeholder="วางรหัสจากเครื่องเดิม"><button id="restore">ดึงจาก Google Sheets</button><p id="message"></p></dialog>
-<dialog id="config"><p id="createHint" hidden></p><div class="row"><h2 class="grow">ตั้งค่า Moo Karao</h2><button class="plain" data-close>✕</button></div><p>Build 1.7.10 • Space เล่น/พัก · N ถัดไป · P ก่อนหน้า · S หยุด · M ปิดเสียง · R เล่นซ้ำ · ← → เลื่อน 5 วินาที</p><label>รหัสเชื่อม Google Sheets จาก Settings ช่อง B2 (เฉพาะผู้สร้างห้อง ห้ามส่งให้เพื่อน)<input id="room" type="password"></label><details><summary>เซิร์ฟเวอร์ Google Apps Script</summary><input id="url" aria-label="URL เซิร์ฟเวอร์" placeholder="https://script.google.com/macros/s/…/exec"><small>ใช้เฉพาะเซิร์ฟเวอร์ของคุณ รหัสและคิวจะถูกส่งไปยัง URL นี้ อุปกรณ์นี้จะจำค่าที่ตั้งไว้</small></details><p>เลือก “ซิงก์จอใหญ่” เพื่อเล่นเฉพาะจอใหญ่ จอใหญ่หลักเปิดได้โดยไม่ต้องกรอกรหัสบน TV เมื่อเชื่อม Google Sheets ในมือถือแล้ว กดซิงก์จอใหญ่เพื่อควบคุม หากใช้ห้องเฉพาะ ให้เลือกเข้าห้องบน TV หรือเปิดลิงก์ของห้องนั้น</p><button class="primary" id="apply">บันทึกการตั้งค่า</button><button id="disconnect" class="plain">ยกเลิกการเชื่อมต่อในเครื่องนี้</button></dialog>
+<dialog id="config"><p id="createHint" hidden></p><div class="row"><h2 class="grow">ตั้งค่า Moo Karao</h2><button class="plain" data-close>✕</button></div><p>Build 1.7.11 • Space เล่น/พัก · N ถัดไป · P ก่อนหน้า · S หยุด · M ปิดเสียง · R เล่นซ้ำ · ← → เลื่อน 5 วินาที</p><label>รหัสเชื่อม Google Sheets จาก Settings ช่อง B2 (เฉพาะผู้สร้างห้อง ห้ามส่งให้เพื่อน)<input id="room" type="password"></label><details><summary>เซิร์ฟเวอร์ Google Apps Script</summary><input id="url" aria-label="URL เซิร์ฟเวอร์" placeholder="https://script.google.com/macros/s/…/exec"><small>ใช้เฉพาะเซิร์ฟเวอร์ของคุณ รหัสและคิวจะถูกส่งไปยัง URL นี้ อุปกรณ์นี้จะจำค่าที่ตั้งไว้</small></details><p>เลือก “ซิงก์จอใหญ่” เพื่อเล่นเฉพาะจอใหญ่ จอใหญ่หลักเปิดได้โดยไม่ต้องกรอกรหัสบน TV เมื่อเชื่อม Google Sheets ในมือถือแล้ว กดซิงก์จอใหญ่เพื่อควบคุม หากใช้ห้องเฉพาะ ให้เลือกเข้าห้องบน TV หรือเปิดลิงก์ของห้องนั้น</p><button class="primary" id="apply">บันทึกการตั้งค่า</button><button id="disconnect" class="plain">ยกเลิกการเชื่อมต่อในเครื่องนี้</button></dialog>
 <div hidden id="toast" role="status"></div><script>'use strict'
 const $=id=>document.getElementById(id), icons={
 mic:'M8 6a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0Z M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6',
@@ -282,16 +283,21 @@ $('pastTab').onclick=()=>selectQueue(true)
 function drawQueue(){
  const split=queueSplit(),remaining=s.q.length-split
  $('count').textContent=remaining
- $('pastCount').textContent=split
+ const archive=s.archived||[]
+ $('pastCount').textContent=split+archive.length
  $('upcomingTab').setAttribute('aria-pressed',String(!pastView))
  $('pastTab').setAttribute('aria-pressed',String(pastView))
  $('queue').setAttribute('aria-labelledby',pastView?'pastTab':'upcomingTab')
- $('clear').disabled=!s.q.length
+ $('clear').hidden=pastView
+ $('clear').disabled=!remaining
+ $('clearPlayed').hidden=!pastView
+ $('clearPlayed').disabled=!(split+archive.length)
  $('shuffle').hidden=pastView
  $('shuffle').disabled=s.q.length-Math.max(0,s.index+1)<2
  const rows=[]
  if(pastView){
  for(let i=split-1;i>=0;i--)rows.push(track(s.q[i],i,true,true))
+ for(let i=archive.length-1;i>=0;i--)rows.push(track(archive[i],i,true,true,true))
  }else{
  for(let i=split;i<s.q.length;i++)rows.push(track(s.q[i],i,true))
  }
@@ -309,7 +315,7 @@ function drawQueue(){
 function playIndex(){
  return isFinished()&&s.q[s.index+1]?s.index+1:Math.max(0,s.index)
 }
-function track(t,i,queued,past=false){
+function track(t,i,queued,past=false,archived=false){
  let el=document.createElement('div');el.className='track row'+(queued&&!past&&i===s.index&&!isFinished()?' current':'')
  let img=new Image();img.src='https://i.ytimg.com/vi/'+encodeURIComponent(t.id)+'/mqdefault.jpg';img.alt=''
  let info=document.createElement('div');info.className='grow';let title=document.createElement('b'),sub=document.createElement('small')
@@ -318,14 +324,20 @@ function track(t,i,queued,past=false){
  sub.textContent=(past?'ผ่านแล้ว':i===s.index?'เพลงปัจจุบัน':String(i-s.index).padStart(2,'0'))+' · '+(t.auto?'Auto Play · ':'')+(party&&t.by?'จองโดย '+t.by+' · ':'')+sub.textContent
  if(past){
  el.className='track row pastSong'
- const again=button('+ เข้าคิว',()=>{
+ const copyOne=now=>{
   const song={id:t.id,title:t.title,channel:t.channel}
   if(t.mode)song.mode=t.mode
-  add(song,false)
- })
+  add(song,now)
+ }
+ const again=button('+ เข้าคิว',()=>copyOne(false))
+ const removePast=()=>{
+  if(!archived)return remove(i)
+  if(party)return sendTV('removeArchived',{item:t.key})
+  s.archived.splice(i,1);changed()
+ }
  again.className='queueAgain'
  again.setAttribute('aria-label','เพิ่ม '+t.title+' ต่อท้ายคิว')
- el.append(img,info,again,button('เล่นอีกครั้ง',()=>{selectQueue(false);start(i)},'play'),button('นำออก',()=>remove(i),'trash'))
+ el.append(img,info,again,button('เล่นเพลงนี้ทันที',()=>{selectQueue(false);copyOne(true)},'play'),button('นำออก',removePast,'trash'))
  return el
  }
  el.draggable=i>s.index;el.ondragstart=()=>drag=i;el.ondragover=e=>e.preventDefault();el.ondrop=e=>{e.preventDefault();if(Number.isInteger(drag))move(drag,i);drag=null};el.ondragend=()=>drag=null
@@ -435,7 +447,23 @@ function remove(i){
  else{s.q.splice(i,1);if(i<s.index)s.index--}
  changed()
 }
-$('clear').onclick=()=>{if(confirm('ล้างทั้งคิวเพลงและรายการเล่นผ่านแล้ว พร้อมหยุดเพลงที่กำลังเล่น?')){pastView=false;if(party)return sendTV('clear');s.finished=false;if(remote)sendTV('stop');stop();s.q=[];s.time=0;s.index=-1;changed()}}
+$('clear').onclick=()=>{
+ const cut=queueSplit()
+ if(pastView||cut===s.q.length||!confirm('ล้างคิว '+(s.q.length-cut)+' เพลงและหยุดเพลงปัจจุบัน? รายการเล่นผ่านแล้วจะยังอยู่'))return
+ if(party)return sendTV('clearWaiting',{queueRev:s.rev,cut})
+ if(remote)sendTV('stop')
+ stop();s.archived=(s.archived||[]).concat(s.q.slice(0,cut))
+ s.q=[];s.index=-1;s.time=0;s.finished=false;changed()
+}
+$('clearPlayed').onclick=()=>{
+ const cut=queueSplit(),n=cut+(s.archived||[]).length
+ if(!pastView||!n||!confirm('ล้างเพลงที่เล่นผ่านแล้ว '+n+' เพลง? เพลงปัจจุบันและคิวรอเล่นจะยังอยู่'))return
+ if(party)return sendTV('clearPlayed',{queueRev:s.rev,cut})
+ const ended=isFinished()
+ s.archived=[];s.q.splice(0,cut);s.index-=cut
+ if(ended){s.finished=false;s.time=0}
+ changed()
+}
 $('shuffle').onclick=()=>{if(party)return sendTV('shuffle');for(let i=s.q.length-1;i>s.index+1;i--){let j=s.index+1+Math.floor(Math.random()*(i-s.index));[s.q[i],s.q[j]]=[s.q[j],s.q[i]]}changed()}
 function setPlay(v){playing=v;$('play').innerHTML=icon(v?'pause':'play')}
 function stop(){
@@ -733,7 +761,7 @@ function sendTV(action,data={}){
  if(!remote||modeBusy)return
  if(action==='pause'||action==='stop'){
  cancelAuto();braking=true
- pending=party?pending.filter(p=>['add','move','remove','clear','shuffle','repeat','autoplay','inviteQR'].includes(p.action)||action==='pause'&&['start','now'].includes(p.action)):action==='stop'?[]:pending.filter(p=>p.action==='start').slice(-1)
+ pending=party?pending.filter(p=>['add','move','remove','clearWaiting','clearPlayed','removeArchived','shuffle','repeat','autoplay','inviteQR'].includes(p.action)||action==='pause'&&['start','now'].includes(p.action)):action==='stop'?[]:pending.filter(p=>p.action==='start').slice(-1)
  }else if(action==='start'||action==='play')braking=false
  const a={action,...data}
  if(['sound','seek'].includes(action)&&pending[pending.length-1]?.action===action)pending.pop()
@@ -783,7 +811,7 @@ function acceptTV(out){
  if(party&&out.list&&out.list.rev>s.rev){
  const list=out.list
  const previous=current()?.key
- s.q=list.q;s.index=list.index;s.rev=list.rev;repeat=list.repeat;autoUI()
+ s.archived=list.archived||[];s.q=list.q;s.index=list.index;s.rev=list.rev;repeat=list.repeat;autoUI()
  $('repeat').classList.toggle('active',repeat)
  if(previous!==current()?.key){s.time=0;if(current())s.recent=[current(),...s.recent.filter(x=>x.id!==current().id)].slice(0,25)}
  draw();status('คิวร่วม · '+(s.q.length-queueSplit())+' เพลง')
